@@ -1,91 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="Hexo Theme Redefine">
-    
-    <meta name="author" content="megumin">
-    <!-- preconnect -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://evan.beee.top" crossorigin>
-    
-    <!--- Seo Part-->
-    
-    <link rel="canonical" href="http://example.com/2023/04/15/密码学学习/"/>
-    <meta name="robots" content="index,follow">
-    <meta name="googlebot" content="index,follow">
-    <meta name="revisit-after" content="1 days">
-    
-        <meta name="description" content="凯撒密码（Caesar）概述 在古罗马时期，执政官凯撒(Caesar)在军事作战中使用了一种密码用于与其将军们通信，后人称其为“Caesar密码”。  它的描述相当简单，设：  明文 ,其中均为英文字母  密钥  k （也就是偏移量）是0~26的整数  密文 ,均为英文字母    加密 先将明文中每个对应到0~25的整数，得到 ； 再根据密钥k将作偏移，得到: ​">
-<meta property="og:type" content="article">
-<meta property="og:title" content="密码学学习">
-<meta property="og:url" content="http://example.com/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/index.html">
-<meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="凯撒密码（Caesar）概述 在古罗马时期，执政官凯撒(Caesar)在军事作战中使用了一种密码用于与其将军们通信，后人称其为“Caesar密码”。  它的描述相当简单，设：  明文 ,其中均为英文字母  密钥  k （也就是偏移量）是0~26的整数  密文 ,均为英文字母    加密 先将明文中每个对应到0~25的整数，得到 ； 再根据密钥k将作偏移，得到: ​">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="http://example.com/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des1.png">
-<meta property="og:image" content="http://example.com/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des2.png">
-<meta property="og:image" content="http://example.com/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des3.png">
-<meta property="article:published_time" content="2023-04-14T17:36:33.000Z">
-<meta property="article:modified_time" content="2023-05-02T09:19:50.648Z">
-<meta property="article:author" content="John Doe">
-<meta property="article:tag" content="密码学">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des1.png">
-    
-    <!--- Icon Part-->
-    <link rel="icon" type="image/png" href="/images/redefine-favicon.svg" sizes="192x192">
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/redefine-favicon.svg">
-    <meta name="theme-color" content="#1890ff">
-    <link rel="shortcut icon" href="/images/redefine-favicon.svg">
-    <!--- Page Info-->
-    
-    <title>
-        
-            密码学学习 -
-        
-        大家好我是二次元
-    </title>
-    
-<link rel="stylesheet" href="/css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密码学学习 · 柚子</title>
+  
+<link rel="stylesheet" href="/css/plain.css">
 
-    
-<link rel="stylesheet" href="/assets/fonts.css">
-
-    <!--- Font Part-->
-    
-    
-    
-    
-
-    <!--- Inject Part-->
-    
-    <script id="hexo-configurations">
-    let Global = window.Global || {};
-    Global.hexo_config = {"hostname":"example.com","root":"/","language":"en"};
-    Global.theme_config = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[""]},"code_block":{"copy":true,"style":"mac","font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":true,"lazyload":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#1890ff","secondary":null},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"busuanzi_counter":{"enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"pjax":true,"open_graph":true,"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"image":{"light":"/images/baizi.webp","dark":"/images/an.webp"},"title":"你说得对，但二次元还在学怎么搭博客","subtitle":{"text":["摸鱼中-----------"],"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true,"hitokoto":{"enable":false,"api":"https://v1.hitokoto.cn"}},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"links":{"github":["https://github.com/meguminkin"],"instagram":null,"zhihu":null,"twitter":["https://twitter.com/WJM__super"],"email":null,"bilibili":["https://space.bilibili.com/166684050?spm_id_from=333.1007.0.0"]}},"style":"static"},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"mini","audios":[{"name":null,"artist":null,"url":null,"cover":null}]},"mermaid":{"enable":false,"version":"9.3.0"}},"version":"2.1.1","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Archives":{"path":"/archives","icon":"fa-regular fa-archive"}},"search":{"enable":false,"preload":true},"tags":{"Tags":{"icon":"fa-solid fa-tags","path":"/tags/"}}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","announcement":"Welcome","links":{"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"Tags":{"path":"/tags","icon":"fa-regular fa-tags"}},"first_item":"menu"},"article_date_format":"auto","categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}}};
-    Global.language_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
-  </script>
-    
-    <!--- Fontawesome Part-->
-    
-<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/brands.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/solid.min.css">
-
-    
-<link rel="stylesheet" href="/fontawesome/regular.min.css">
-
-    
-    
-    
-    
 <meta name="generator" content="Hexo 6.3.0"><style>mjx-container[jax="SVG"] {
   direction: ltr;
 }
@@ -199,211 +120,16 @@ mjx-container[display="true"] + br {
   display: none;
 }
 </style></head>
-
-
-<body>
-<div class="progress-bar-container">
-    
-
-    
-        <span class="pjax-progress-bar"></span>
-        <span class="pjax-progress-icon">
-            <i class="fa-solid fa-circle-notch fa-spin"></i>
-        </span>
-    
-</div>
-
-
-<main class="page-container">
-
-    
-
-    <div class="main-content-container">
-
-        <div class="main-content-header">
-            <header class="navbar-container">
-    
-    <div class="navbar-content">
-        <div class="left">
-            
-            <a class="logo-title" href="/">
-                
-                大家好我是二次元
-                
-            </a>
-        </div>
-
-        <div class="right">
-            <!-- PC -->
-            <div class="desktop">
-                <ul class="navbar-list">
-                    
-                        
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class="" 
-                                    href="/"  >
-                                    
-                                        
-                                            <i class="fa-regular fa-house"></i>
-                                        
-                                        HOME
-                                    
-                                </a>
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                        
-                            <li class="navbar-item">
-                                <!-- Menu -->
-                                <a class="" 
-                                    href="/archives"  >
-                                    
-                                        
-                                            <i class="fa-regular fa-archive"></i>
-                                        
-                                        ARCHIVES
-                                    
-                                </a>
-                                <!-- Submenu -->
-                                
-                            </li>
-                    
-                    
-                </ul>
-            </div>
-            <!-- Mobile -->
-            <div class="mobile">
-                
-                <div class="icon-item navbar-bar">
-                    <div class="navbar-bar-middle"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Mobile drawer -->
-    <div class="navbar-drawer">
-        <ul class="drawer-navbar-list">
-            
-                
-                    <li class="drawer-navbar-item flex-center">
-                        <a class="" 
-                        href="/"  >
-                             
-                                
-                                    <i class="fa-regular fa-house"></i>
-                                
-                                HOME
-                            
-                        </a>
-                    </li>
-                    <!-- Submenu -->
-                    
-            
-                
-                    <li class="drawer-navbar-item flex-center">
-                        <a class="" 
-                        href="/archives"  >
-                             
-                                
-                                    <i class="fa-regular fa-archive"></i>
-                                
-                                ARCHIVES
-                            
-                        </a>
-                    </li>
-                    <!-- Submenu -->
-                    
-            
-
-        </ul>
-    </div>
-
-    <div class="window-mask"></div>
-
-</header>
-
-
-        </div>
-
-        <div class="main-content-body">
-
-            
-
-            <div class="main-content">
-
-                
-                    <div class="fade-in-down-animation">
-    <div class="post-page-container">
-        <div class="article-content-container">
-
-            
-            
-                <div class="article-title">
-                    <h1 class="article-title-regular">密码学学习</h1>
-                </div>
-            
-                
-            
-
-            
-                <div class="article-header">
-                    <div class="avatar">
-                        <img src="/images/mio.jpg">
-                    </div>
-                    <div class="info">
-                        <div class="author">
-                            <span class="name">megumin</span>
-                            
-                                <span class="author-label"></span>
-                            
-                        </div>
-                        <div class="meta-info">
-                            <div class="article-meta-info">
-    <span class="article-date article-meta-item">
-        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
-        <span class="desktop">2023-04-15 01:36:33</span>
-        <span class="mobile">2023-04-15 01:36</span>
-        <span class="hover-info">Created</span>
-    </span>
-    
-        <span class="article-date article-meta-item">
-            <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2023-05-02 17:19:50</span>
-            <span class="mobile">2023-05-02 17:19</span>
-            <span class="hover-info">Updated</span>
-        </span>
-    
-
-    
-    
-        <span class="article-tags article-meta-item">
-            <i class="fa-regular fa-tags"></i>&nbsp;
-            <ul>
-                
-                    <li>
-                        <a href="/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/">密码学</a>&nbsp;
-                    </li>
-                
-            </ul>
-        </span>
-    
-
-    
-    
-    
-    
-</div>
-
-                        </div>
-                    </div>
-                </div>
-            
-
-            <div class="article-content markdown-body">
-                <h2 id="凯撒密码（Caesar）"><a href="#凯撒密码（Caesar）" class="headerlink" title="凯撒密码（Caesar）"></a>凯撒密码（Caesar）</h2><h3 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h3><blockquote>
+<body class="">
+  <header><a class="brand" href="/"><img src="/images/mio.jpg" width="40" height="40" alt=""><span>柚子</span></a>
+    <nav aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a></nav>
+  </header>
+  <main><article>
+  <h1>密码学学习</h1>
+  <div class="meta"><time datetime="2023-04-14T17:36:33.000Z">2023.04.15</time>
+     · <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a>
+  </div>
+  <div class="prose"><h2 id="凯撒密码（Caesar）"><a href="#凯撒密码（Caesar）" class="headerlink" title="凯撒密码（Caesar）"></a>凯撒密码（Caesar）</h2><h3 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h3><blockquote>
 <p>在古罗马时期，执政官凯撒(Caesar)在军事作战中使用了一种密码用于与其将军们通信，后人称其为“Caesar密码”。</p>
 </blockquote>
 <p>它的描述相当简单，设：</p>
@@ -428,7 +154,7 @@ mjx-container[display="true"] + br {
 </li>
 </ol>
 <h3 id="代码实现"><a href="#代码实现" class="headerlink" title="代码实现"></a>代码实现</h3><p>此为我学习的第一个密码学加密算法，年代较为久远，所以也比较简单，以下为C语言实现的代码案例：</p>
-<div class="highlight-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> {</span><br><span class="line">    <span class="type">int</span> key;</span><br><span class="line">    <span class="type">char</span> message[<span class="number">100</span>];</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入你的密钥：\n"</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">"%d"</span>, &amp;key);</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入要加密的信息: \n"</span>);</span><br><span class="line">    getchar();</span><br><span class="line">    gets(message);</span><br><span class="line">    <span class="comment">//加密</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="built_in">strlen</span>(message); i++) {</span><br><span class="line">        <span class="keyword">if</span> (message[i] &gt;= <span class="string">'a'</span> &amp;&amp; message[i] &lt;= <span class="string">'z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'a'</span> + (message[i] - <span class="string">'a'</span> + key) % <span class="number">26</span>;</span><br><span class="line">        } <span class="keyword">else</span> <span class="keyword">if</span> (message[i] &gt;= <span class="string">'A'</span> &amp;&amp; message[i] &lt;= <span class="string">'Z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'A'</span> + (message[i] - <span class="string">'A'</span> + key) % <span class="number">26</span>;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"加密后的密文为: %s\n"</span>, message);</span><br><span class="line">    <span class="comment">//解密</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt; <span class="built_in">strlen</span>(message);i++){</span><br><span class="line">    	<span class="keyword">if</span> (message[i] &gt;= <span class="string">'a'</span> &amp;&amp; message[i] &lt;= <span class="string">'z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'a'</span> + (message[i] - <span class="string">'a'</span> - key + <span class="number">26</span>) % <span class="number">26</span>;</span><br><span class="line">        }<span class="keyword">else</span> <span class="keyword">if</span> (message[i] &gt;= <span class="string">'A'</span> &amp;&amp; message[i] &lt;= <span class="string">'Z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'A'</span> + (message[i] - <span class="string">'A'</span> - key + <span class="number">26</span>) % <span class="number">26</span>;</span><br><span class="line">        }</span><br><span class="line">	}</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">"解密后的明文为: %s"</span>, message);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> {</span><br><span class="line">    <span class="type">int</span> key;</span><br><span class="line">    <span class="type">char</span> message[<span class="number">100</span>];</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入你的密钥：\n"</span>);</span><br><span class="line">    <span class="built_in">scanf</span>(<span class="string">"%d"</span>, &amp;key);</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入要加密的信息: \n"</span>);</span><br><span class="line">    getchar();</span><br><span class="line">    gets(message);</span><br><span class="line">    <span class="comment">//加密</span></span><br><span class="line">    <span class="keyword">for</span> (<span class="type">int</span> i = <span class="number">0</span>; i &lt; <span class="built_in">strlen</span>(message); i++) {</span><br><span class="line">        <span class="keyword">if</span> (message[i] &gt;= <span class="string">'a'</span> &amp;&amp; message[i] &lt;= <span class="string">'z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'a'</span> + (message[i] - <span class="string">'a'</span> + key) % <span class="number">26</span>;</span><br><span class="line">        } <span class="keyword">else</span> <span class="keyword">if</span> (message[i] &gt;= <span class="string">'A'</span> &amp;&amp; message[i] &lt;= <span class="string">'Z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'A'</span> + (message[i] - <span class="string">'A'</span> + key) % <span class="number">26</span>;</span><br><span class="line">        }</span><br><span class="line">    }</span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"加密后的密文为: %s\n"</span>, message);</span><br><span class="line">    <span class="comment">//解密</span></span><br><span class="line">    <span class="keyword">for</span>(<span class="type">int</span> i=<span class="number">0</span>;i&lt; <span class="built_in">strlen</span>(message);i++){</span><br><span class="line">    	<span class="keyword">if</span> (message[i] &gt;= <span class="string">'a'</span> &amp;&amp; message[i] &lt;= <span class="string">'z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'a'</span> + (message[i] - <span class="string">'a'</span> - key + <span class="number">26</span>) % <span class="number">26</span>;</span><br><span class="line">        }<span class="keyword">else</span> <span class="keyword">if</span> (message[i] &gt;= <span class="string">'A'</span> &amp;&amp; message[i] &lt;= <span class="string">'Z'</span>) {</span><br><span class="line">            message[i] = <span class="string">'A'</span> + (message[i] - <span class="string">'A'</span> - key + <span class="number">26</span>) % <span class="number">26</span>;</span><br><span class="line">        }</span><br><span class="line">	}</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">"解密后的明文为: %s"</span>, message);</span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <p>值得注意的是在解密的过程中的for循环里，与加密不同的是此处if判断语句应该<mjx-container class="MathJax" jax="SVG"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="4.023ex" height="1.692ex" role="img" focusable="false" viewBox="0 -666 1778 748"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mo"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mn" transform="translate(778,0)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path><path data-c="36" d="M42 313Q42 476 123 571T303 666Q372 666 402 630T432 550Q432 525 418 510T379 495Q356 495 341 509T326 548Q326 592 373 601Q351 623 311 626Q240 626 194 566Q147 500 147 364L148 360Q153 366 156 373Q197 433 263 433H267Q313 433 348 414Q372 400 396 374T435 317Q456 268 456 210V192Q456 169 451 149Q440 90 387 34T253 -22Q225 -22 199 -14T143 16T92 75T56 172T42 313ZM257 397Q227 397 205 380T171 335T154 278T148 216Q148 133 160 97T198 39Q222 21 251 21Q302 21 329 59Q342 77 347 104T352 209Q352 289 347 316T329 361Q302 397 257 397Z" transform="translate(500,0)"></path></g></g></g></svg></mjx-container></p>
 <p>​                                  <code>message[i] = 'a' + (message[i] - 'a' - key + 26) % 26;</code></p>
@@ -447,13 +173,13 @@ mjx-container[display="true"] + br {
 <p>生成密钥流K分为以下三步(<code>先用伪代码实现</code>)：</p>
 <ol>
 <li><p><strong>S盒初始化</strong></p>
-<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">unsigned char S[256];</span><br><span class="line">      for i from 0 to 255</span><br><span class="line">      S[i] = i;</span><br></pre></td></tr></table></figure></div>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">unsigned char S[256];</span><br><span class="line">      for i from 0 to 255</span><br><span class="line">      S[i] = i;</span><br></pre></td></tr></table></figure>
 </li>
 <li><p><strong>利用密钥K打乱S盒</strong></p>
-<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">   j = 0;</span><br><span class="line">for i from 0 to 255</span><br><span class="line">  {</span><br><span class="line">	j = ( j + S[i] + K[i mod Keysize] ) mod 256;</span><br><span class="line">      交换S[i], S[j];</span><br><span class="line">   }</span><br></pre></td></tr></table></figure></div>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">   j = 0;</span><br><span class="line">for i from 0 to 255</span><br><span class="line">  {</span><br><span class="line">	j = ( j + S[i] + K[i mod Keysize] ) mod 256;</span><br><span class="line">      交换S[i], S[j];</span><br><span class="line">   }</span><br></pre></td></tr></table></figure>
 </li>
 <li><p><strong>利用S盒生成伪随机密钥流k</strong></p>
-<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">设明文序列长度为n,</span><br><span class="line">    	i = 0;</span><br><span class="line">        j = 0;</span><br><span class="line">        for t from 0 to n-1</span><br><span class="line">        {</span><br><span class="line">    		i = ( i + 1 ) mod 256;</span><br><span class="line">    		j = ( j + S[i] ) mod 256;</span><br><span class="line">    		交换 S[i], S[j];</span><br><span class="line">    	 	k[t] = S[ ( S[i] + S[j] ) mod 256];</span><br><span class="line">    	 }</span><br></pre></td></tr></table></figure></div></li>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">设明文序列长度为n,</span><br><span class="line">    	i = 0;</span><br><span class="line">        j = 0;</span><br><span class="line">        for t from 0 to n-1</span><br><span class="line">        {</span><br><span class="line">    		i = ( i + 1 ) mod 256;</span><br><span class="line">    		j = ( j + S[i] ) mod 256;</span><br><span class="line">    		交换 S[i], S[j];</span><br><span class="line">    	 	k[t] = S[ ( S[i] + S[j] ) mod 256];</span><br><span class="line">    	 }</span><br></pre></td></tr></table></figure></li>
 </ol>
 <p>再者就是加密过程，其身为流加密算法，加密方式也较为简单，即将前面生成的密钥流与明文逐位作亦或（<code>^ 即为亦或运算符</code>），解密就更简单了，将密文与密钥再进行一次亦或即可</p>
 <p>​     </p>
@@ -462,7 +188,7 @@ mjx-container[display="true"] + br {
 </blockquote>
 <p>​      </p>
 <h3 id="代码实现-1"><a href="#代码实现-1" class="headerlink" title="代码实现"></a>代码实现</h3><p>RC4的加密也比较简单，本来选择用c++作为本次算法实现的语言但有一个报错一直无法解决，只好放弃选择我们最好的c语言来实现</p>
-<div class="highlight-container" data-rel="C"><figure class="iseeu highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> MAXLEN 256</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 初始化S-box和密钥</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">rc4_init</span><span class="params">(<span class="type">unsigned</span> <span class="type">char</span> *key, <span class="type">int</span> keysize, <span class="type">unsigned</span> <span class="type">char</span> *sbox)</span> {</span><br><span class="line">    <span class="type">int</span> i, j = <span class="number">0</span>;</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> tmp;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 初始化S-box</span></span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">256</span>; i++) {</span><br><span class="line">        sbox[i] = i;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 初始化密钥</span></span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">256</span>; i++) {</span><br><span class="line">        j = (j + sbox[i] + key[i % keysize]) % <span class="number">256</span>;</span><br><span class="line">        tmp = sbox[i];</span><br><span class="line">        sbox[i] = sbox[j];</span><br><span class="line">        sbox[j] = tmp;</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">// 加密或解密数据</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">rc4_crypt</span><span class="params">(<span class="type">unsigned</span> <span class="type">char</span> *data, <span class="type">int</span> data_len, <span class="type">unsigned</span> <span class="type">char</span> *sbox)</span> {</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>, j = <span class="number">0</span>, t;</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> tmp;</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> k[data_len];</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 生成伪随机密钥流</span></span><br><span class="line">    <span class="keyword">for</span> (t = <span class="number">0</span>; t &lt; data_len; t++) {</span><br><span class="line">        i = (i + <span class="number">1</span>) % <span class="number">256</span>;</span><br><span class="line">        j = (j + sbox[i]) % <span class="number">256</span>;</span><br><span class="line">        tmp = sbox[i];</span><br><span class="line">        sbox[i] = sbox[j];</span><br><span class="line">        sbox[j] = tmp;</span><br><span class="line">        k[t] = sbox[(sbox[i] + sbox[j]) % <span class="number">256</span>];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">//加密或解密</span></span><br><span class="line">    <span class="keyword">for</span> (t = <span class="number">0</span>; t &lt; data_len; t++) {</span><br><span class="line">        data[t] ^= k[t];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> {</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> key[MAXLEN];</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> data[MAXLEN];</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> sbox[MAXLEN];</span><br><span class="line">    <span class="type">int</span> data_len, key_len, t;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 输入明文</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入明文: \n"</span>);</span><br><span class="line">    fgets(data, MAXLEN, <span class="built_in">stdin</span>);</span><br><span class="line">    data_len = <span class="built_in">strlen</span>(data) - <span class="number">1</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 输入密钥</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入密钥:5-16字符 \n"</span>);</span><br><span class="line">    fgets(key, MAXLEN, <span class="built_in">stdin</span>);</span><br><span class="line">    key_len = <span class="built_in">strlen</span>(key) - <span class="number">1</span>;</span><br><span class="line">    <span class="built_in">putchar</span>(<span class="string">'\n'</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">//初始化</span></span><br><span class="line">    rc4_init(key, key_len, sbox);</span><br><span class="line"></span><br><span class="line"><span class="comment">//加密/解密</span></span><br><span class="line">    rc4_crypt(data, data_len, sbox);</span><br><span class="line">    <span class="keyword">for</span> (t = <span class="number">0</span>; t &lt; data_len; t++) {</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">"%c"</span>, data[t]);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"></span><br><span class="line"><span class="meta">#<span class="keyword">define</span> MAXLEN 256</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 初始化S-box和密钥</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">rc4_init</span><span class="params">(<span class="type">unsigned</span> <span class="type">char</span> *key, <span class="type">int</span> keysize, <span class="type">unsigned</span> <span class="type">char</span> *sbox)</span> {</span><br><span class="line">    <span class="type">int</span> i, j = <span class="number">0</span>;</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> tmp;</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 初始化S-box</span></span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">256</span>; i++) {</span><br><span class="line">        sbox[i] = i;</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 初始化密钥</span></span><br><span class="line">    <span class="keyword">for</span> (i = <span class="number">0</span>; i &lt; <span class="number">256</span>; i++) {</span><br><span class="line">        j = (j + sbox[i] + key[i % keysize]) % <span class="number">256</span>;</span><br><span class="line">        tmp = sbox[i];</span><br><span class="line">        sbox[i] = sbox[j];</span><br><span class="line">        sbox[j] = tmp;</span><br><span class="line">    }</span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment">// 加密或解密数据</span></span><br><span class="line"><span class="type">void</span> <span class="title function_">rc4_crypt</span><span class="params">(<span class="type">unsigned</span> <span class="type">char</span> *data, <span class="type">int</span> data_len, <span class="type">unsigned</span> <span class="type">char</span> *sbox)</span> {</span><br><span class="line">    <span class="type">int</span> i = <span class="number">0</span>, j = <span class="number">0</span>, t;</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> tmp;</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> k[data_len];</span><br><span class="line"></span><br><span class="line">    <span class="comment">// 生成伪随机密钥流</span></span><br><span class="line">    <span class="keyword">for</span> (t = <span class="number">0</span>; t &lt; data_len; t++) {</span><br><span class="line">        i = (i + <span class="number">1</span>) % <span class="number">256</span>;</span><br><span class="line">        j = (j + sbox[i]) % <span class="number">256</span>;</span><br><span class="line">        tmp = sbox[i];</span><br><span class="line">        sbox[i] = sbox[j];</span><br><span class="line">        sbox[j] = tmp;</span><br><span class="line">        k[t] = sbox[(sbox[i] + sbox[j]) % <span class="number">256</span>];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="comment">//加密或解密</span></span><br><span class="line">    <span class="keyword">for</span> (t = <span class="number">0</span>; t &lt; data_len; t++) {</span><br><span class="line">        data[t] ^= k[t];</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">}</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="type">int</span> <span class="title function_">main</span><span class="params">()</span> {</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> key[MAXLEN];</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> data[MAXLEN];</span><br><span class="line">    <span class="type">unsigned</span> <span class="type">char</span> sbox[MAXLEN];</span><br><span class="line">    <span class="type">int</span> data_len, key_len, t;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 输入明文</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入明文: \n"</span>);</span><br><span class="line">    fgets(data, MAXLEN, <span class="built_in">stdin</span>);</span><br><span class="line">    data_len = <span class="built_in">strlen</span>(data) - <span class="number">1</span>;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 输入密钥</span></span><br><span class="line">    <span class="built_in">printf</span>(<span class="string">"请输入密钥:5-16字符 \n"</span>);</span><br><span class="line">    fgets(key, MAXLEN, <span class="built_in">stdin</span>);</span><br><span class="line">    key_len = <span class="built_in">strlen</span>(key) - <span class="number">1</span>;</span><br><span class="line">    <span class="built_in">putchar</span>(<span class="string">'\n'</span>);</span><br><span class="line"></span><br><span class="line"><span class="comment">//初始化</span></span><br><span class="line">    rc4_init(key, key_len, sbox);</span><br><span class="line"></span><br><span class="line"><span class="comment">//加密/解密</span></span><br><span class="line">    rc4_crypt(data, data_len, sbox);</span><br><span class="line">    <span class="keyword">for</span> (t = <span class="number">0</span>; t &lt; data_len; t++) {</span><br><span class="line">        <span class="built_in">printf</span>(<span class="string">"%c"</span>, data[t]);</span><br><span class="line">    }</span><br><span class="line"></span><br><span class="line">    <span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">}</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <h2 id="DES加密"><a href="#DES加密" class="headerlink" title="DES加密"></a>DES加密</h2><h3 id="概述-2"><a href="#概述-2" class="headerlink" title="概述"></a>概述</h3><blockquote>
 <p>DES是美国联邦信息处理标准(FIPS)于1977年公开的分组密码算法，它的设计基于Feistel对称网络以及精心设计的S盒，在提出前已经进行了大量的密码分析，足以保证在当时计算条件下的安全性。不过，随着计算能力的飞速发展，现如今DES已经能用密钥穷举方式破解。虽然现在主流的分组密码是AES，但DES的设计原理仍有重要参考价值。</p>
@@ -484,7 +210,7 @@ mjx-container[display="true"] + br {
 <li><p><strong>子密钥生成</strong>       </p>
 <p>输入初始密钥，生成16轮子密钥K1, K2…K16。</p>
 <p>初始密钥(64bit)经过置换PC-1，去掉了8个奇偶校验位，留下56 bit，接着分成两个28 bit的分组C0与D0，再分别经过一个循环左移函数LS1，得到C1与D1，连成56 bit数据，然后经过置换PC-2，输出子密钥K1，以此类推产生K2至K16。</p>
-<p><img lazyload="" src="/images/loading.svg" data-src="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des1.png" alt="流程"></p>
+<p><img src="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des1.png" alt="流程"></p>
 </li>
 <li><p><strong>轮变换函数f</strong></p>
 </li>
@@ -495,7 +221,7 @@ mjx-container[display="true"] + br {
 <p>每个S盒Si是4×16的矩阵，输入b0b1b2b3b4b5 (6 bit)，令L是b0b5对应的十进制数，n是b1b2b3b4对应的十进制数，输出矩阵中第L行n列所对应数的二进制表示。</p>
 </blockquote>
 <p>   如下图：</p>
-<p>   <img lazyload="" src="/images/loading.svg" data-src="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des2.png"></p>
+<p>   <img src="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des2.png"></p>
 <ol start="3">
 <li><p><strong>加密解密</strong></p>
 <pre><code> DES的加密和解密几乎一样，不同之处在于加密时输入是明文，子密钥使
@@ -511,394 +237,17 @@ mjx-container[display="true"] + br {
 </li>
 </ol>
 <p>​			详见下图：</p>
-<p>​			<img lazyload="" src="/images/loading.svg" data-src="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des3.png"></p>
+<p>​			<img src="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/des3.png"></p>
 <h3 id="代码实现-2"><a href="#代码实现-2" class="headerlink" title="代码实现"></a>代码实现</h3><p>这次选择用python实现，c语言对于二进制转换似乎并不是特别友好</p>
-<h4 id="des的box"><a href="#des的box" class="headerlink" title="des的box"></a>des的box</h4><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br></pre></td><td class="code"><pre><span class="line">IP_table = [58, 50, 42, 34, 26, 18, 10, 2,</span><br><span class="line">            60, 52, 44, 36, 28, 20, 12, 4,</span><br><span class="line">            62, 54, 46, 38, 30, 22, 14, 6,</span><br><span class="line">            64, 56, 48, 40, 32, 24, 16, 8,</span><br><span class="line">            57, 49, 41, 33, 25, 17, 9, 1,</span><br><span class="line">            59, 51, 43, 35, 27, 19, 11, 3,</span><br><span class="line">            61, 53, 45, 37, 29, 21, 13, 5,</span><br><span class="line">            63, 55, 47, 39, 31, 23, 15, 7]</span><br><span class="line"></span><br><span class="line">IP_re_table = [40, 8, 48, 16, 56, 24, 64, 32, 39,</span><br><span class="line">               7, 47, 15, 55, 23, 63, 31, 38, 6,</span><br><span class="line">               46, 14, 54, 22, 62, 30, 37, 5, 45,</span><br><span class="line">               13, 53, 21, 61, 29, 36, 4, 44, 12,</span><br><span class="line">               52, 20, 60, 28, 35, 3, 43, 11, 51,</span><br><span class="line">               19, 59, 27, 34, 2, 42, 10, 50, 18,</span><br><span class="line">               58, 26, 33, 1, 41, 9, 49, 17, 57, 25]</span><br><span class="line"></span><br><span class="line">E = [32, 1, 2, 3, 4, 5, 4, 5,</span><br><span class="line">     6, 7, 8, 9, 8, 9, 10, 11,</span><br><span class="line">     12, 13, 12, 13, 14, 15, 16, 17,</span><br><span class="line">     16, 17, 18, 19, 20, 21, 20, 21,</span><br><span class="line">     22, 23, 24, 25, 24, 25, 26, 27,</span><br><span class="line">     28, 29, 28, 29, 30, 31, 32, 1]</span><br><span class="line"></span><br><span class="line">P = [16, 7, 20, 21, 29, 12, 28, 17,</span><br><span class="line">     1, 15, 23, 26, 5, 18, 31, 10,</span><br><span class="line">     2, 8, 24, 14, 32, 27, 3, 9,</span><br><span class="line">     19, 13, 30, 6, 22, 11, 4, 25]</span><br><span class="line"></span><br><span class="line">S = [</span><br><span class="line">    [14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7,</span><br><span class="line">     0, 15, 7, 4, 14, 2, 13, 1, 10, 6, 12, 11, 9, 5, 3, 8,</span><br><span class="line">     4, 1, 14, 8, 13, 6, 2, 11, 15, 12, 9, 7, 3, 10, 5, 0,</span><br><span class="line">     15, 12, 8, 2, 4, 9, 1, 7, 5, 11, 3, 14, 10, 0, 6, 13],</span><br><span class="line"></span><br><span class="line">    [15, 1, 8, 14, 6, 11, 3, 4, 9, 7, 2, 13, 12, 0, 5, 10,</span><br><span class="line">     3, 13, 4, 7, 15, 2, 8, 14, 12, 0, 1, 10, 6, 9, 11, 5,</span><br><span class="line">     0, 14, 7, 11, 10, 4, 13, 1, 5, 8, 12, 6, 9, 3, 2, 15,</span><br><span class="line">     13, 8, 10, 1, 3, 15, 4, 2, 11, 6, 7, 12, 0, 5, 14, 9],</span><br><span class="line"></span><br><span class="line">    [10, 0, 9, 14, 6, 3, 15, 5, 1, 13, 12, 7, 11, 4, 2, 8,</span><br><span class="line">     13, 7, 0, 9, 3, 4, 6, 10, 2, 8, 5, 14, 12, 11, 15, 1,</span><br><span class="line">     13, 6, 4, 9, 8, 15, 3, 0, 11, 1, 2, 12, 5, 10, 14, 7,</span><br><span class="line">     1, 10, 13, 0, 6, 9, 8, 7, 4, 15, 14, 3, 11, 5, 2, 12],</span><br><span class="line"></span><br><span class="line">    [7, 13, 14, 3, 0, 6, 9, 10, 1, 2, 8, 5, 11, 12, 4, 15,</span><br><span class="line">     13, 8, 11, 5, 6, 15, 0, 3, 4, 7, 2, 12, 1, 10, 14, 9,</span><br><span class="line">     10, 6, 9, 0, 12, 11, 7, 13, 15, 1, 3, 14, 5, 2, 8, 4,</span><br><span class="line">     3, 15, 0, 6, 10, 1, 13, 8, 9, 4, 5, 11, 12, 7, 2, 14],</span><br><span class="line"></span><br><span class="line">    [2, 12, 4, 1, 7, 10, 11, 6, 8, 5, 3, 15, 13, 0, 14, 9,</span><br><span class="line">     14, 11, 2, 12, 4, 7, 13, 1, 5, 0, 15, 10, 3, 9, 8, 6,</span><br><span class="line">     4, 2, 1, 11, 10, 13, 7, 8, 15, 9, 12, 5, 6, 3, 0, 14,</span><br><span class="line">     11, 8, 12, 7, 1, 14, 2, 13, 6, 15, 0, 9, 10, 4, 5, 3],</span><br><span class="line"></span><br><span class="line">    [12, 1, 10, 15, 9, 2, 6, 8, 0, 13, 3, 4, 14, 7, 5, 11,</span><br><span class="line">     10, 15, 4, 2, 7, 12, 9, 5, 6, 1, 13, 14, 0, 11, 3, 8,</span><br><span class="line">     9, 14, 15, 5, 2, 8, 12, 3, 7, 0, 4, 10, 1, 13, 11, 6,</span><br><span class="line">     4, 3, 2, 12, 9, 5, 15, 10, 11, 14, 1, 7, 6, 0, 8, 13],</span><br><span class="line"></span><br><span class="line">    [4, 11, 2, 14, 15, 0, 8, 13, 3, 12, 9, 7, 5, 10, 6, 1,</span><br><span class="line">     13, 0, 11, 7, 4, 9, 1, 10, 14, 3, 5, 12, 2, 15, 8, 6,</span><br><span class="line">     1, 4, 11, 13, 12, 3, 7, 14, 10, 15, 6, 8, 0, 5, 9, 2,</span><br><span class="line">     6, 11, 13, 8, 1, 4, 10, 7, 9, 5, 0, 15, 14, 2, 3, 12],</span><br><span class="line"></span><br><span class="line">    [13, 2, 8, 4, 6, 15, 11, 1, 10, 9, 3, 14, 5, 0, 12, 7,</span><br><span class="line">     1, 15, 13, 8, 10, 3, 7, 4, 12, 5, 6, 11, 0, 14, 9, 2,</span><br><span class="line">     7, 11, 4, 1, 9, 12, 14, 2, 0, 6, 10, 13, 15, 3, 5, 8,</span><br><span class="line">     2, 1, 14, 7, 4, 10, 8, 13, 15, 12, 9, 0, 3, 5, 6, 11],</span><br><span class="line"></span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"># key</span><br><span class="line">PC_1 = [57, 49, 41, 33, 25, 17, 9,</span><br><span class="line">        1, 58, 50, 42, 34, 26, 18,</span><br><span class="line">        10, 2, 59, 51, 43, 35, 27,</span><br><span class="line">        19, 11, 3, 60, 52, 44, 36,</span><br><span class="line">        63, 55, 47, 39, 31, 23, 15,</span><br><span class="line">        7, 62, 54, 46, 38, 30, 22,</span><br><span class="line">        14, 6, 61, 53, 45, 37, 29,</span><br><span class="line">        21, 13, 5, 28, 20, 12, 4]</span><br><span class="line"></span><br><span class="line">PC_2 = [14, 17, 11, 24,  1,  5,  3, 28,</span><br><span class="line">      15,  6, 21, 10, 23, 19, 12,  4,</span><br><span class="line">      26,  8, 16,  7, 27, 20, 13,  2,</span><br><span class="line">      41, 52, 31, 37, 47, 55, 30, 40,</span><br><span class="line">      51, 45, 33, 48, 44, 49, 39, 56,</span><br><span class="line">      34, 53, 46, 42, 50, 36, 29, 32]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"># 秘钥左移的位数</span><br><span class="line">SHIFT = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1]</span><br></pre></td></tr></table></figure></div>
+<h4 id="des的box"><a href="#des的box" class="headerlink" title="des的box"></a>des的box</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br></pre></td><td class="code"><pre><span class="line">IP_table = [58, 50, 42, 34, 26, 18, 10, 2,</span><br><span class="line">            60, 52, 44, 36, 28, 20, 12, 4,</span><br><span class="line">            62, 54, 46, 38, 30, 22, 14, 6,</span><br><span class="line">            64, 56, 48, 40, 32, 24, 16, 8,</span><br><span class="line">            57, 49, 41, 33, 25, 17, 9, 1,</span><br><span class="line">            59, 51, 43, 35, 27, 19, 11, 3,</span><br><span class="line">            61, 53, 45, 37, 29, 21, 13, 5,</span><br><span class="line">            63, 55, 47, 39, 31, 23, 15, 7]</span><br><span class="line"></span><br><span class="line">IP_re_table = [40, 8, 48, 16, 56, 24, 64, 32, 39,</span><br><span class="line">               7, 47, 15, 55, 23, 63, 31, 38, 6,</span><br><span class="line">               46, 14, 54, 22, 62, 30, 37, 5, 45,</span><br><span class="line">               13, 53, 21, 61, 29, 36, 4, 44, 12,</span><br><span class="line">               52, 20, 60, 28, 35, 3, 43, 11, 51,</span><br><span class="line">               19, 59, 27, 34, 2, 42, 10, 50, 18,</span><br><span class="line">               58, 26, 33, 1, 41, 9, 49, 17, 57, 25]</span><br><span class="line"></span><br><span class="line">E = [32, 1, 2, 3, 4, 5, 4, 5,</span><br><span class="line">     6, 7, 8, 9, 8, 9, 10, 11,</span><br><span class="line">     12, 13, 12, 13, 14, 15, 16, 17,</span><br><span class="line">     16, 17, 18, 19, 20, 21, 20, 21,</span><br><span class="line">     22, 23, 24, 25, 24, 25, 26, 27,</span><br><span class="line">     28, 29, 28, 29, 30, 31, 32, 1]</span><br><span class="line"></span><br><span class="line">P = [16, 7, 20, 21, 29, 12, 28, 17,</span><br><span class="line">     1, 15, 23, 26, 5, 18, 31, 10,</span><br><span class="line">     2, 8, 24, 14, 32, 27, 3, 9,</span><br><span class="line">     19, 13, 30, 6, 22, 11, 4, 25]</span><br><span class="line"></span><br><span class="line">S = [</span><br><span class="line">    [14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7,</span><br><span class="line">     0, 15, 7, 4, 14, 2, 13, 1, 10, 6, 12, 11, 9, 5, 3, 8,</span><br><span class="line">     4, 1, 14, 8, 13, 6, 2, 11, 15, 12, 9, 7, 3, 10, 5, 0,</span><br><span class="line">     15, 12, 8, 2, 4, 9, 1, 7, 5, 11, 3, 14, 10, 0, 6, 13],</span><br><span class="line"></span><br><span class="line">    [15, 1, 8, 14, 6, 11, 3, 4, 9, 7, 2, 13, 12, 0, 5, 10,</span><br><span class="line">     3, 13, 4, 7, 15, 2, 8, 14, 12, 0, 1, 10, 6, 9, 11, 5,</span><br><span class="line">     0, 14, 7, 11, 10, 4, 13, 1, 5, 8, 12, 6, 9, 3, 2, 15,</span><br><span class="line">     13, 8, 10, 1, 3, 15, 4, 2, 11, 6, 7, 12, 0, 5, 14, 9],</span><br><span class="line"></span><br><span class="line">    [10, 0, 9, 14, 6, 3, 15, 5, 1, 13, 12, 7, 11, 4, 2, 8,</span><br><span class="line">     13, 7, 0, 9, 3, 4, 6, 10, 2, 8, 5, 14, 12, 11, 15, 1,</span><br><span class="line">     13, 6, 4, 9, 8, 15, 3, 0, 11, 1, 2, 12, 5, 10, 14, 7,</span><br><span class="line">     1, 10, 13, 0, 6, 9, 8, 7, 4, 15, 14, 3, 11, 5, 2, 12],</span><br><span class="line"></span><br><span class="line">    [7, 13, 14, 3, 0, 6, 9, 10, 1, 2, 8, 5, 11, 12, 4, 15,</span><br><span class="line">     13, 8, 11, 5, 6, 15, 0, 3, 4, 7, 2, 12, 1, 10, 14, 9,</span><br><span class="line">     10, 6, 9, 0, 12, 11, 7, 13, 15, 1, 3, 14, 5, 2, 8, 4,</span><br><span class="line">     3, 15, 0, 6, 10, 1, 13, 8, 9, 4, 5, 11, 12, 7, 2, 14],</span><br><span class="line"></span><br><span class="line">    [2, 12, 4, 1, 7, 10, 11, 6, 8, 5, 3, 15, 13, 0, 14, 9,</span><br><span class="line">     14, 11, 2, 12, 4, 7, 13, 1, 5, 0, 15, 10, 3, 9, 8, 6,</span><br><span class="line">     4, 2, 1, 11, 10, 13, 7, 8, 15, 9, 12, 5, 6, 3, 0, 14,</span><br><span class="line">     11, 8, 12, 7, 1, 14, 2, 13, 6, 15, 0, 9, 10, 4, 5, 3],</span><br><span class="line"></span><br><span class="line">    [12, 1, 10, 15, 9, 2, 6, 8, 0, 13, 3, 4, 14, 7, 5, 11,</span><br><span class="line">     10, 15, 4, 2, 7, 12, 9, 5, 6, 1, 13, 14, 0, 11, 3, 8,</span><br><span class="line">     9, 14, 15, 5, 2, 8, 12, 3, 7, 0, 4, 10, 1, 13, 11, 6,</span><br><span class="line">     4, 3, 2, 12, 9, 5, 15, 10, 11, 14, 1, 7, 6, 0, 8, 13],</span><br><span class="line"></span><br><span class="line">    [4, 11, 2, 14, 15, 0, 8, 13, 3, 12, 9, 7, 5, 10, 6, 1,</span><br><span class="line">     13, 0, 11, 7, 4, 9, 1, 10, 14, 3, 5, 12, 2, 15, 8, 6,</span><br><span class="line">     1, 4, 11, 13, 12, 3, 7, 14, 10, 15, 6, 8, 0, 5, 9, 2,</span><br><span class="line">     6, 11, 13, 8, 1, 4, 10, 7, 9, 5, 0, 15, 14, 2, 3, 12],</span><br><span class="line"></span><br><span class="line">    [13, 2, 8, 4, 6, 15, 11, 1, 10, 9, 3, 14, 5, 0, 12, 7,</span><br><span class="line">     1, 15, 13, 8, 10, 3, 7, 4, 12, 5, 6, 11, 0, 14, 9, 2,</span><br><span class="line">     7, 11, 4, 1, 9, 12, 14, 2, 0, 6, 10, 13, 15, 3, 5, 8,</span><br><span class="line">     2, 1, 14, 7, 4, 10, 8, 13, 15, 12, 9, 0, 3, 5, 6, 11],</span><br><span class="line"></span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"># key</span><br><span class="line">PC_1 = [57, 49, 41, 33, 25, 17, 9,</span><br><span class="line">        1, 58, 50, 42, 34, 26, 18,</span><br><span class="line">        10, 2, 59, 51, 43, 35, 27,</span><br><span class="line">        19, 11, 3, 60, 52, 44, 36,</span><br><span class="line">        63, 55, 47, 39, 31, 23, 15,</span><br><span class="line">        7, 62, 54, 46, 38, 30, 22,</span><br><span class="line">        14, 6, 61, 53, 45, 37, 29,</span><br><span class="line">        21, 13, 5, 28, 20, 12, 4]</span><br><span class="line"></span><br><span class="line">PC_2 = [14, 17, 11, 24,  1,  5,  3, 28,</span><br><span class="line">      15,  6, 21, 10, 23, 19, 12,  4,</span><br><span class="line">      26,  8, 16,  7, 27, 20, 13,  2,</span><br><span class="line">      41, 52, 31, 37, 47, 55, 30, 40,</span><br><span class="line">      51, 45, 33, 48, 44, 49, 39, 56,</span><br><span class="line">      34, 53, 46, 42, 50, 36, 29, 32]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"># 秘钥左移的位数</span><br><span class="line">SHIFT = [1, 1, 2, 2, 2, 2, 2, 2, 1, 2, 2, 2, 2, 2, 2, 1]</span><br></pre></td></tr></table></figure>
 
-<h4 id="主要代码"><a href="#主要代码" class="headerlink" title="主要代码"></a>主要代码</h4><div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> re</span><br><span class="line"><span class="keyword">from</span> DES_box <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 将明文转化为二进制</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">str2bin</span>(<span class="params">message</span>):</span><br><span class="line">    res = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> message:</span><br><span class="line">        tmp = <span class="built_in">bin</span>(<span class="built_in">ord</span>(i))[<span class="number">2</span>:]  <span class="comment"># 将每个字符转化成二进制0b</span></span><br><span class="line">        tmp = <span class="built_in">str</span>(<span class="string">'0'</span> * (<span class="number">8</span> - <span class="built_in">len</span>(tmp))) + tmp  <span class="comment"># 补齐8位</span></span><br><span class="line">        res += tmp</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(res) % <span class="number">64</span> != <span class="number">0</span>:</span><br><span class="line">        count = <span class="number">64</span> - <span class="built_in">len</span>(res) % <span class="number">64</span>  <span class="comment"># 不够64位补充0</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        count = <span class="number">0</span></span><br><span class="line">    res += <span class="string">'0'</span> * count</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 将密钥转化为二进制</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">key2bin</span>(<span class="params">key</span>):</span><br><span class="line">    res = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> key:</span><br><span class="line">        tmp = <span class="built_in">bin</span>(<span class="built_in">ord</span>(i))[<span class="number">2</span>:]  <span class="comment"># 将每个字符转化成二进制</span></span><br><span class="line">        tmp = <span class="built_in">str</span>(<span class="string">'0'</span> * (<span class="number">8</span> - <span class="built_in">len</span>(tmp))) + tmp  <span class="comment"># 补齐8位</span></span><br><span class="line">        res += tmp</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(res) &lt; <span class="number">64</span>:</span><br><span class="line">        count = <span class="number">64</span> - <span class="built_in">len</span>(res) % <span class="number">64</span>  <span class="comment"># 不够64位补充0</span></span><br><span class="line">        res += <span class="string">'0'</span> * count</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        res = res[:<span class="number">64</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># IP盒处理</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">ip_change</span>(<span class="params">str_bin</span>):</span><br><span class="line">    res = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> IP_table:</span><br><span class="line">        res += str_bin[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 生成子密钥</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">gen_key</span>(<span class="params">bin_key</span>):</span><br><span class="line">    key_list = []</span><br><span class="line">    key1 = change_key1(bin_key)  <span class="comment"># 秘钥的PC-1置换</span></span><br><span class="line">    key_C0 = key1[<span class="number">0</span>:<span class="number">28</span>]</span><br><span class="line">    key_D0 = key1[<span class="number">28</span>:]</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> SHIFT:  <span class="comment"># shift左移位数</span></span><br><span class="line">        key_c = key_C0[i:] + key_C0[:i]  <span class="comment"># 左移操作</span></span><br><span class="line">        key_d = key_D0[i:] + key_D0[:i]</span><br><span class="line">        key_output = change_key2(key_c + key_d)  <span class="comment"># 秘钥的PC-2置换</span></span><br><span class="line">        key_list.append(key_output)</span><br><span class="line">    <span class="keyword">return</span> key_list</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 秘钥的PC-1置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">change_key1</span>(<span class="params">my_key</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> PC_1:  <span class="comment"># PC_1盒上的元素表示位置    只循环64次</span></span><br><span class="line">        res += my_key[i - <span class="number">1</span>]  <span class="comment"># 将密钥按照PC_1的位置顺序排列，</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 秘钥的PC-2置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">change_key2</span>(<span class="params">my_key</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> PC_2:</span><br><span class="line">        res += my_key[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># E盒扩展</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">e_change</span>(<span class="params">str_left</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> E:</span><br><span class="line">        res += str_left[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 异或运算</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">xor_change</span>(<span class="params">str1, str2</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="built_in">len</span>(str1)):</span><br><span class="line">        xor_res = <span class="built_in">int</span>(str1[i], <span class="number">10</span>) ^ <span class="built_in">int</span>(str2[i], <span class="number">10</span>)  <span class="comment"># 进行xor操作</span></span><br><span class="line">        <span class="keyword">if</span> xor_res == <span class="number">1</span>:</span><br><span class="line">            res += <span class="string">'1'</span></span><br><span class="line">        <span class="keyword">if</span> xor_res == <span class="number">0</span>:</span><br><span class="line">            res += <span class="string">'0'</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># s盒置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">s_change</span>(<span class="params">my_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    c = <span class="number">0</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="built_in">len</span>(my_str), <span class="number">6</span>):  <span class="comment"># 步长为6   表示分6为一组</span></span><br><span class="line">        now_str = my_str[i:i + <span class="number">6</span>]  <span class="comment"># 第i个分组</span></span><br><span class="line">        row = <span class="built_in">int</span>(now_str[<span class="number">0</span>] + now_str[<span class="number">5</span>], <span class="number">2</span>)  <span class="comment"># 第r行</span></span><br><span class="line">        col = <span class="built_in">int</span>(now_str[<span class="number">1</span>:<span class="number">5</span>], <span class="number">2</span>)  <span class="comment"># 第c列</span></span><br><span class="line">        <span class="comment"># 第几个s盒的第row*16+col个位置的元素</span></span><br><span class="line">        num = <span class="built_in">bin</span>(S[c][row * <span class="number">16</span> + col])[<span class="number">2</span>:]  <span class="comment"># 利用了bin输出有可能不是4位str类型的值，所以才有下面的循环并且加上字符0</span></span><br><span class="line">        <span class="keyword">for</span> gz <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="number">4</span> - <span class="built_in">len</span>(num)):  <span class="comment"># 补全4位</span></span><br><span class="line">            num = <span class="string">'0'</span> + num</span><br><span class="line">        res += num</span><br><span class="line">        c += <span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># P置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">p_change</span>(<span class="params">bin_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> P:</span><br><span class="line">        res += bin_str[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># f函数..</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">f</span>(<span class="params">str_left, key</span>):</span><br><span class="line">    e_change_output = e_change(str_left)  <span class="comment"># E扩展置换</span></span><br><span class="line">    xor_output = xor_change(e_change_output, key)  <span class="comment"># 将48位结果与子密钥Ki进行异或（xor）</span></span><br><span class="line">    s_change_output = s_change(xor_output)</span><br><span class="line">    res = p_change(s_change_output)</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># IP逆盒处理</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">ip_re_change</span>(<span class="params">bin_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> IP_re_table:</span><br><span class="line">        res += bin_str[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 二进制转字符串</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">bin2str</span>(<span class="params">bin_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    tmp = re.findall(<span class="string">r'.{8}'</span>, bin_str)  <span class="comment"># 每8位表示一个字符</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tmp:</span><br><span class="line">        res += <span class="built_in">chr</span>(<span class="built_in">int</span>(i, <span class="number">2</span>))</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">enanddecrypt</span>():</span><br><span class="line">    bin_str = str2bin(<span class="built_in">input</span>(<span class="string">'请输入明文：'</span>))</span><br><span class="line">    bin_key = key2bin(<span class="built_in">input</span>(<span class="string">'请输入密钥：'</span>))</span><br><span class="line">    tmp = re.findall(<span class="string">r'.{64}'</span>, bin_str)</span><br><span class="line">    result = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tmp:</span><br><span class="line">        str_bin = ip_change(i)  <span class="comment"># IP置换</span></span><br><span class="line">        key_lst = gen_key(bin_key)  <span class="comment"># 生成16个子密钥</span></span><br><span class="line">        str_left = str_bin[:<span class="number">32</span>]</span><br><span class="line">        str_right = str_bin[<span class="number">32</span>:]</span><br><span class="line">        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">15</span>):  <span class="comment"># 先循环15次 因为最后一次不需要不用换位</span></span><br><span class="line">            f_res = f(str_right, key_lst[j])</span><br><span class="line">            str_left = xor_change(f_res, str_left)</span><br><span class="line">            str_left, str_right = str_right, str_left</span><br><span class="line"></span><br><span class="line">        f_res = f(str_right, key_lst[<span class="number">15</span>])  <span class="comment"># 第16次</span></span><br><span class="line">        str_left = xor_change(str_left, f_res)</span><br><span class="line">        fin_str = ip_re_change(str_left + str_right)  <span class="comment"># ip的逆</span></span><br><span class="line">        result += fin_str</span><br><span class="line">    last = bin2str(result)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">'密文为:'</span>, last)</span><br><span class="line"></span><br><span class="line">    bin_key1 = key2bin(<span class="built_in">input</span>(<span class="string">'请输入密钥：'</span>))</span><br><span class="line">    bin_str1 = str2bin(last)</span><br><span class="line">    tmp1 = re.findall(<span class="string">r'.{64}'</span>, bin_str1)</span><br><span class="line">    result1 = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tmp1:</span><br><span class="line">        str_bin1 = ip_change(i)  <span class="comment"># IP置换</span></span><br><span class="line">        key_lst1 = gen_key(bin_key1)  <span class="comment"># 生成16个子密钥</span></span><br><span class="line">        str_left1 = str_bin1[:<span class="number">32</span>]</span><br><span class="line">        str_right1 = str_bin1[<span class="number">32</span>:]</span><br><span class="line">        <span class="keyword">for</span> _j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, <span class="number">16</span>):</span><br><span class="line">            j = <span class="number">16</span> - _j</span><br><span class="line">            f_res1 = f(str_right1, key_lst1[j])</span><br><span class="line">            str_left1 = xor_change(f_res1, str_left1)</span><br><span class="line">            str_left1, str_right1 = str_right1, str_left1</span><br><span class="line">        f_res1 = f(str_right1, key_lst1[<span class="number">0</span>])</span><br><span class="line">        str_left1 = xor_change(str_left1, f_res1)</span><br><span class="line">        fin_str1 = ip_re_change(str_left1 + str_right1)  <span class="comment"># ip的逆</span></span><br><span class="line">        result1 += fin_str1</span><br><span class="line">    last1 = bin2str(result1)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">'明文为:'</span>, last1)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    enanddecrypt()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">'__main__'</span>:</span><br><span class="line">    main()</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<h4 id="主要代码"><a href="#主要代码" class="headerlink" title="主要代码"></a>主要代码</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> re</span><br><span class="line"><span class="keyword">from</span> DES_box <span class="keyword">import</span> *</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 将明文转化为二进制</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">str2bin</span>(<span class="params">message</span>):</span><br><span class="line">    res = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> message:</span><br><span class="line">        tmp = <span class="built_in">bin</span>(<span class="built_in">ord</span>(i))[<span class="number">2</span>:]  <span class="comment"># 将每个字符转化成二进制0b</span></span><br><span class="line">        tmp = <span class="built_in">str</span>(<span class="string">'0'</span> * (<span class="number">8</span> - <span class="built_in">len</span>(tmp))) + tmp  <span class="comment"># 补齐8位</span></span><br><span class="line">        res += tmp</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(res) % <span class="number">64</span> != <span class="number">0</span>:</span><br><span class="line">        count = <span class="number">64</span> - <span class="built_in">len</span>(res) % <span class="number">64</span>  <span class="comment"># 不够64位补充0</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        count = <span class="number">0</span></span><br><span class="line">    res += <span class="string">'0'</span> * count</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 将密钥转化为二进制</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">key2bin</span>(<span class="params">key</span>):</span><br><span class="line">    res = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> key:</span><br><span class="line">        tmp = <span class="built_in">bin</span>(<span class="built_in">ord</span>(i))[<span class="number">2</span>:]  <span class="comment"># 将每个字符转化成二进制</span></span><br><span class="line">        tmp = <span class="built_in">str</span>(<span class="string">'0'</span> * (<span class="number">8</span> - <span class="built_in">len</span>(tmp))) + tmp  <span class="comment"># 补齐8位</span></span><br><span class="line">        res += tmp</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(res) &lt; <span class="number">64</span>:</span><br><span class="line">        count = <span class="number">64</span> - <span class="built_in">len</span>(res) % <span class="number">64</span>  <span class="comment"># 不够64位补充0</span></span><br><span class="line">        res += <span class="string">'0'</span> * count</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        res = res[:<span class="number">64</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># IP盒处理</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">ip_change</span>(<span class="params">str_bin</span>):</span><br><span class="line">    res = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> IP_table:</span><br><span class="line">        res += str_bin[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 生成子密钥</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">gen_key</span>(<span class="params">bin_key</span>):</span><br><span class="line">    key_list = []</span><br><span class="line">    key1 = change_key1(bin_key)  <span class="comment"># 秘钥的PC-1置换</span></span><br><span class="line">    key_C0 = key1[<span class="number">0</span>:<span class="number">28</span>]</span><br><span class="line">    key_D0 = key1[<span class="number">28</span>:]</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> SHIFT:  <span class="comment"># shift左移位数</span></span><br><span class="line">        key_c = key_C0[i:] + key_C0[:i]  <span class="comment"># 左移操作</span></span><br><span class="line">        key_d = key_D0[i:] + key_D0[:i]</span><br><span class="line">        key_output = change_key2(key_c + key_d)  <span class="comment"># 秘钥的PC-2置换</span></span><br><span class="line">        key_list.append(key_output)</span><br><span class="line">    <span class="keyword">return</span> key_list</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 秘钥的PC-1置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">change_key1</span>(<span class="params">my_key</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> PC_1:  <span class="comment"># PC_1盒上的元素表示位置    只循环64次</span></span><br><span class="line">        res += my_key[i - <span class="number">1</span>]  <span class="comment"># 将密钥按照PC_1的位置顺序排列，</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 秘钥的PC-2置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">change_key2</span>(<span class="params">my_key</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> PC_2:</span><br><span class="line">        res += my_key[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># E盒扩展</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">e_change</span>(<span class="params">str_left</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> E:</span><br><span class="line">        res += str_left[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 异或运算</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">xor_change</span>(<span class="params">str1, str2</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="built_in">len</span>(str1)):</span><br><span class="line">        xor_res = <span class="built_in">int</span>(str1[i], <span class="number">10</span>) ^ <span class="built_in">int</span>(str2[i], <span class="number">10</span>)  <span class="comment"># 进行xor操作</span></span><br><span class="line">        <span class="keyword">if</span> xor_res == <span class="number">1</span>:</span><br><span class="line">            res += <span class="string">'1'</span></span><br><span class="line">        <span class="keyword">if</span> xor_res == <span class="number">0</span>:</span><br><span class="line">            res += <span class="string">'0'</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># s盒置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">s_change</span>(<span class="params">my_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    c = <span class="number">0</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="built_in">len</span>(my_str), <span class="number">6</span>):  <span class="comment"># 步长为6   表示分6为一组</span></span><br><span class="line">        now_str = my_str[i:i + <span class="number">6</span>]  <span class="comment"># 第i个分组</span></span><br><span class="line">        row = <span class="built_in">int</span>(now_str[<span class="number">0</span>] + now_str[<span class="number">5</span>], <span class="number">2</span>)  <span class="comment"># 第r行</span></span><br><span class="line">        col = <span class="built_in">int</span>(now_str[<span class="number">1</span>:<span class="number">5</span>], <span class="number">2</span>)  <span class="comment"># 第c列</span></span><br><span class="line">        <span class="comment"># 第几个s盒的第row*16+col个位置的元素</span></span><br><span class="line">        num = <span class="built_in">bin</span>(S[c][row * <span class="number">16</span> + col])[<span class="number">2</span>:]  <span class="comment"># 利用了bin输出有可能不是4位str类型的值，所以才有下面的循环并且加上字符0</span></span><br><span class="line">        <span class="keyword">for</span> gz <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">0</span>, <span class="number">4</span> - <span class="built_in">len</span>(num)):  <span class="comment"># 补全4位</span></span><br><span class="line">            num = <span class="string">'0'</span> + num</span><br><span class="line">        res += num</span><br><span class="line">        c += <span class="number">1</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># P置换</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">p_change</span>(<span class="params">bin_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> P:</span><br><span class="line">        res += bin_str[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># f函数..</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">f</span>(<span class="params">str_left, key</span>):</span><br><span class="line">    e_change_output = e_change(str_left)  <span class="comment"># E扩展置换</span></span><br><span class="line">    xor_output = xor_change(e_change_output, key)  <span class="comment"># 将48位结果与子密钥Ki进行异或（xor）</span></span><br><span class="line">    s_change_output = s_change(xor_output)</span><br><span class="line">    res = p_change(s_change_output)</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># IP逆盒处理</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">ip_re_change</span>(<span class="params">bin_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> IP_re_table:</span><br><span class="line">        res += bin_str[i - <span class="number">1</span>]</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 二进制转字符串</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">bin2str</span>(<span class="params">bin_str</span>):</span><br><span class="line">    res = <span class="string">""</span></span><br><span class="line">    tmp = re.findall(<span class="string">r'.{8}'</span>, bin_str)  <span class="comment"># 每8位表示一个字符</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tmp:</span><br><span class="line">        res += <span class="built_in">chr</span>(<span class="built_in">int</span>(i, <span class="number">2</span>))</span><br><span class="line">    <span class="keyword">return</span> res</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">enanddecrypt</span>():</span><br><span class="line">    bin_str = str2bin(<span class="built_in">input</span>(<span class="string">'请输入明文：'</span>))</span><br><span class="line">    bin_key = key2bin(<span class="built_in">input</span>(<span class="string">'请输入密钥：'</span>))</span><br><span class="line">    tmp = re.findall(<span class="string">r'.{64}'</span>, bin_str)</span><br><span class="line">    result = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tmp:</span><br><span class="line">        str_bin = ip_change(i)  <span class="comment"># IP置换</span></span><br><span class="line">        key_lst = gen_key(bin_key)  <span class="comment"># 生成16个子密钥</span></span><br><span class="line">        str_left = str_bin[:<span class="number">32</span>]</span><br><span class="line">        str_right = str_bin[<span class="number">32</span>:]</span><br><span class="line">        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">15</span>):  <span class="comment"># 先循环15次 因为最后一次不需要不用换位</span></span><br><span class="line">            f_res = f(str_right, key_lst[j])</span><br><span class="line">            str_left = xor_change(f_res, str_left)</span><br><span class="line">            str_left, str_right = str_right, str_left</span><br><span class="line"></span><br><span class="line">        f_res = f(str_right, key_lst[<span class="number">15</span>])  <span class="comment"># 第16次</span></span><br><span class="line">        str_left = xor_change(str_left, f_res)</span><br><span class="line">        fin_str = ip_re_change(str_left + str_right)  <span class="comment"># ip的逆</span></span><br><span class="line">        result += fin_str</span><br><span class="line">    last = bin2str(result)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">'密文为:'</span>, last)</span><br><span class="line"></span><br><span class="line">    bin_key1 = key2bin(<span class="built_in">input</span>(<span class="string">'请输入密钥：'</span>))</span><br><span class="line">    bin_str1 = str2bin(last)</span><br><span class="line">    tmp1 = re.findall(<span class="string">r'.{64}'</span>, bin_str1)</span><br><span class="line">    result1 = <span class="string">''</span></span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> tmp1:</span><br><span class="line">        str_bin1 = ip_change(i)  <span class="comment"># IP置换</span></span><br><span class="line">        key_lst1 = gen_key(bin_key1)  <span class="comment"># 生成16个子密钥</span></span><br><span class="line">        str_left1 = str_bin1[:<span class="number">32</span>]</span><br><span class="line">        str_right1 = str_bin1[<span class="number">32</span>:]</span><br><span class="line">        <span class="keyword">for</span> _j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">1</span>, <span class="number">16</span>):</span><br><span class="line">            j = <span class="number">16</span> - _j</span><br><span class="line">            f_res1 = f(str_right1, key_lst1[j])</span><br><span class="line">            str_left1 = xor_change(f_res1, str_left1)</span><br><span class="line">            str_left1, str_right1 = str_right1, str_left1</span><br><span class="line">        f_res1 = f(str_right1, key_lst1[<span class="number">0</span>])</span><br><span class="line">        str_left1 = xor_change(str_left1, f_res1)</span><br><span class="line">        fin_str1 = ip_re_change(str_left1 + str_right1)  <span class="comment"># ip的逆</span></span><br><span class="line">        result1 += fin_str1</span><br><span class="line">    last1 = bin2str(result1)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">'明文为:'</span>, last1)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    enanddecrypt()</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">'__main__'</span>:</span><br><span class="line">    main()</span><br><span class="line"></span><br></pre></td></tr></table></figure>
 
 <h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>这次的加密算法算是比较难写的一个加密了（对于我来说），理解他是怎么加密的就让我研究了好一阵子。总的来看也算是学到不少东西，最后老师在验收的时候问了我一个比较有意思的问题，这边展开说说。</p>
 <p>就是尾部的ip逆置换如果去掉的话会有什么样的结果，这对加解密的结果是会有影响的，因为最后的IP逆置换可以说是对一开始的IP置换的一个抵消，将其可以解密，也使得想要破解这个密文的人需要花费更多时间。我后面试了下把首尾的IP置换全部去掉，发现解密加密依然可以成功，只能说密码学还是太神奇了。</p>
-
-            </div>
-
-            
-                <div class="post-copyright-info">
-                    <div class="article-copyright-info-container">
-    <ul>
-        <li><strong>Title:</strong> 密码学学习</li>
-        <li><strong>Author:</strong> megumin</li>
-        <li><strong>Created at:</strong> 2023-04-15 01:36:33</li>
-        
-            <li>
-                <strong>Updated at:</strong> 2023-05-02 17:19:50
-            </li>
-        
-        <li>
-            <strong>Link:</strong> http://meguminkin.cc/2023/04/15/密码学学习/
-        </li>
-        <li>
-            <strong>License:</strong> This work is licensed under <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh">CC BY-NC-SA 4.0</a>.
-        </li>
-    </ul>
 </div>
-
-                </div>
-            
-
-            
-                <ul class="post-tags-box">
-                    
-                        <li class="tag-item">
-                            <a href="/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/">#密码学</a>&nbsp;
-                        </li>
-                    
-                </ul>
-            
-
-            
-
-            
-                <div class="article-nav">
-                    
-                        <div class="article-prev">
-                            <a class="prev"
-                            rel="prev"
-                            href="/2023/05/02/%E8%AE%B0%E5%BD%95vue%E7%9A%84%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98/"
-                            >
-                                <span class="left arrow-icon flex-center">
-                                    <i class="fa-solid fa-chevron-left"></i>
-                                </span>
-                                <span class="title flex-center">
-                                    <span class="post-nav-title-item">记录Vue的一些问题</span>
-                                    <span class="post-nav-item">Prev posts</span>
-                                </span>
-                            </a>
-                        </div>
-                    
-                    
-                </div>
-            
-
-
-            
-                <div class="comment-container">
-                    <div class="comments-container">
-    <div id="comment-anchor"></div>
-    <div class="comment-area-title">
-        <i class="fa-solid fa-comments"></i>&nbsp;Comments
-    </div>
-    
-
-        
-            
- 
-    <div id="waline"></div>
-    <script type="module"  data-pjax>
-        import { init } from 'https://evan.beee.top/js/waline.mjs';
-
-        function loadWaline() {
-            init({
-                el: '#waline',
-                serverURL: 'https://example.example.com',
-                lang: 'zh-CN',
-                dark: 'body[class~="dark-mode"]',
-                requiredMeta: ['nick','mail'], // cannot customize by theme config, change it yourself
-            });
-        }
-
-        if ('true') {
-            const loadWalineTimeout = setTimeout(() => {
-                loadWaline();
-                clearTimeout(loadWalineTimeout);
-            }, 1000);
-        } else {
-            window.addEventListener('DOMContentLoaded', loadWaline);
-        }
-        
-    </script>
-
-
-
-        
-    
-</div>
-
-                </div>
-            
-        </div>
-
-        
-            <div class="toc-content-container">
-                <div class="post-toc-wrap">
-    <div class="post-toc">
-        <div class="toc-title">On this page</div>
-        <div class="page-title">密码学学习</div>
-        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%87%AF%E6%92%92%E5%AF%86%E7%A0%81%EF%BC%88Caesar%EF%BC%89"><span class="nav-text">凯撒密码（Caesar）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E8%BF%B0"><span class="nav-text">概述</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0"><span class="nav-text">代码实现</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#RC4%E5%8A%A0%E5%AF%86"><span class="nav-text">RC4加密</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E8%BF%B0-1"><span class="nav-text">概述</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0-1"><span class="nav-text">代码实现</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#DES%E5%8A%A0%E5%AF%86"><span class="nav-text">DES加密</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A6%82%E8%BF%B0-2"><span class="nav-text">概述</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0-2"><span class="nav-text">代码实现</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%80%BB%E7%BB%93"><span class="nav-text">总结</span></a></li></ol></li></ol>
-
-    </div>
-</div>
-            </div>
-        
-    </div>
-</div>
-
-
-                
-
-            </div>
-            
-            
-
-        </div>
-
-        <div class="main-content-footer">
-            <footer class="footer">
-    <div class="info-container">
-        <div class="copyright-info">
-            &copy;
-            
-              <span>2023</span>
-              -
-            
-            2023&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">megumin</a>
-        </div>
-        
-            <script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-            <div class="website-count info-item">
-                
-                    <span id="busuanzi_container_site_uv" class="busuanzi_container_site_uv">
-                        VISITOR COUNT&nbsp;<span id="busuanzi_value_site_uv" class="busuanzi_value_site_uv"></span>
-                    </span>
-                
-                
-                    <span id="busuanzi_container_site_pv" class="busuanzi_container_site_pv">
-                        TOTAL PAGE VIEWS&nbsp;<span id="busuanzi_value_site_pv" class="busuanzi_value_site_pv"></span>
-                    </span>
-                
-            </div>
-        
-        <div class="theme-info info-item">
-            <span class="powered-by-container">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" href="https://hexo.io">Hexo</a></span>
-                <br>
-            <span class="theme-version-container">THEME&nbsp;<a class="theme-version" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.1.1</a>
-        </div>
-        
-        
-        
-            <div id="start_div" style="display:none">
-                2023/4/1 11:45:14
-            </div>
-            <div>
-                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
-            </div>
-        
-        
-        
-            <script async data-pjax>
-                try {
-                    function odometer_init() {
-                    const elements = document.querySelectorAll('.odometer');
-                    elements.forEach(el => {
-                        new Odometer({
-                            el,
-                            format: '( ddd).dd',
-                            duration: 200
-                        });
-                    });
-                    }
-                    odometer_init();
-                } catch (error) {}
-            </script>
-        
-        
-        
-    </div>  
-</footer>
-        </div>
-    </div>
-
-    
-        <div class="post-tools">
-            <div class="post-tools-container">
-    <ul class="article-tools-list">
-        <!-- TOC aside toggle -->
-        
-            <li class="right-bottom-tools page-aside-toggle">
-                <i class="fa-regular fa-outdent"></i>
-            </li>
-        
-
-        <!-- go comment -->
-        
-            <li class="go-comment">
-                <i class="fa-regular fa-comments"></i>
-            </li>
-        
-    </ul>
-</div>
-
-        </div>
-    
-
-    <div class="right-side-tools-container">
-        <div class="side-tools-container">
-    <ul class="hidden-tools-list">
-        <li class="right-bottom-tools tool-font-adjust-plus flex-center">
-            <i class="fa-regular fa-magnifying-glass-plus"></i>
-        </li>
-
-        <li class="right-bottom-tools tool-font-adjust-minus flex-center">
-            <i class="fa-regular fa-magnifying-glass-minus"></i>
-        </li>
-
-        <li class="right-bottom-tools tool-expand-width flex-center">
-            <i class="fa-regular fa-expand"></i>
-        </li>
-
-        <li class="right-bottom-tools tool-dark-light-toggle flex-center">
-            <i class="fa-regular fa-moon"></i>
-        </li>
-
-        <!-- rss -->
-        
-
-        
-
-        <li class="right-bottom-tools tool-scroll-to-bottom flex-center">
-            <i class="fa-regular fa-arrow-down"></i>
-        </li>
-    </ul>
-
-    <ul class="visible-tools-list">
-        <li class="right-bottom-tools toggle-tools-list flex-center">
-            <i class="fa-regular fa-cog fa-spin"></i>
-        </li>
-        
-            <li class="right-bottom-tools tool-scroll-to-top flex-center">
-                <i class="arrow-up fas fa-arrow-up"></i>
-                <span class="percent"></span>
-            </li>
-        
-        
-    </ul>
-</div>
-
-    </div>
-
-    <div class="image-viewer-container">
-    <img src="">
-</div>
-
-
-    
-
-
+</article>
 </main>
-
-
-
-
-<script src="/js/utils.js"></script>
-
-<script src="/js/main.js"></script>
-
-<script src="/js/layouts/navbarShrink.js"></script>
-
-<script src="/js/tools/scrollTopBottom.js"></script>
-
-<script src="/js/tools/lightDarkSwitch.js"></script>
-
-
-
-
-
-    
-<script src="/js/tools/codeBlock.js"></script>
-
-
-
-
-    
-<script src="/js/layouts/lazyload.js"></script>
-
-
-
-
-    
-<script src="/js/tools/runtime.js"></script>
-
-    
-<script src="/js/layouts/odometer.min.js"></script>
-
-    
-<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
-
-
-
-
-  
-<script src="/js/libs/Typed.min.js"></script>
-
-  
-<script src="/js/plugins/typed.js"></script>
-
-
-
-
-
-
-
-<div class="post-scripts pjax">
-    
-        
-<script src="/js/tools/tocToggle.js"></script>
-
-<script src="/js/libs/anime.min.js"></script>
-
-<script src="/js/layouts/toc.js"></script>
-
-<script src="/js/plugins/tabs.js"></script>
-
-    
-</div>
-
-
-    
-<script src="/js/libs/pjax.min.js"></script>
-
-<script>
-    window.addEventListener('DOMContentLoaded', () => {
-        window.pjax = new Pjax({
-            selectors: [
-                'head title',
-                '.page-container',
-                '.pjax',
-            ],
-            history: true,
-            debug: false,
-            cacheBust: false,
-            timeout: 0,
-            analytics: false,
-            currentUrlFullReload: false,
-            scrollRestoration: false,
-            // scrollTo: true,
-        });
-
-        document.addEventListener('pjax:send', () => {
-            Global.utils.pjaxProgressBarStart();
-        });
-
-        document.addEventListener('pjax:complete', () => {
-            Global.utils.pjaxProgressBarEnd();
-            window.pjax.executeScripts(document.querySelectorAll('script[data-pjax], .pjax script'));
-            Global.refresh();
-        });
-    });
-</script>
-
-
-
-
-<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"assets/","tagMode":false,"debug":false,"model":{"jsonPath":"/live2dw/assets/koharu.model.json"},"display":{"position":"left","width":150,"height":300},"mobile":{"show":true},"log":false});</script></body>
+  <footer>© 2023-2026 Youzi</footer>
+</body>
 </html>
