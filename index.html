@@ -120,42 +120,66 @@ mjx-container[display="true"] + br {
   display: none;
 }
 </style></head>
-<body class="post-list">
-  <header><a class="brand" href="/"><img src="/images/mio.jpg" width="40" height="40" alt=""><span>柚子</span></a>
+<body class="landing">
+  <header>
     <nav aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a></nav>
   </header>
   <main>
-<h1>文章</h1>
-
-  <nav class="filters" aria-label="文章分类">
-    <a href="/" aria-current="page">全部</a>
+  <section class="profile" aria-labelledby="profile-name">
+  <img class="portrait" src="/images/mio.jpg" width="96" height="96" alt="">
+  <div class="profile-signature">
+    <h1 id="profile-name">柚子</h1>
+    <button class="yuzu" type="button" aria-label="戳一下小柚子" title="戳一下小柚子">
+      <svg viewBox="0 0 80 70" aria-hidden="true">
+        <ellipse cx="40" cy="64" rx="21" ry="2.4" fill="#e7dde0"/>
+        <g class="fruit">
+          <path d="M40 22q-3-7 1-14" fill="none" stroke="#76623d" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 15q7-15 24-11-5 14-24 11Z" fill="#91be75" stroke="#608454" stroke-width="1.7"/>
+          <path d="M42 14q7-5 14-7" fill="none" stroke="#608454" stroke-linecap="round"/>
+          <path d="M39 20c8-4 19 1 24 9 8 13 5 27-8 32-8 3-23 3-31-1C10 54 9 38 17 28c5-7 14-11 22-8Z" fill="#ffcf63" stroke="#aa762f" stroke-width="2"/>
+          <path d="M19 36q2-6 8-9" fill="none" stroke="#fff1af" stroke-width="4" stroke-linecap="round"/>
+          <g fill="#62442f"><ellipse cx="31" cy="42" rx="2" ry="2.7"/><ellipse cx="47" cy="42" rx="2" ry="2.7"/></g>
+          <g fill="#f4a183"><ellipse cx="25" cy="47" rx="4" ry="2"/><ellipse cx="53" cy="47" rx="4" ry="2"/></g>
+          <path d="M35 46q4 5 8 0" fill="none" stroke="#795035" stroke-width="1.8" stroke-linecap="round"/>
+          <g fill="#dfaa48"><circle cx="55" cy="31" r="1"/><circle cx="58" cy="34" r=".8"/><circle cx="52" cy="33" r=".7"/></g>
+        </g>
+      </svg>
+    </button>
+  </div>
+  <script>
+    const yuzu = document.querySelector('.yuzu');
+    yuzu.addEventListener('click', () => {
+      yuzu.classList.remove('playing');
+      void yuzu.offsetWidth;
+      yuzu.classList.add('playing');
+    });
+  </script>
+  <nav class="sections" aria-label="文章分类">
     
-      <a href="/categories/%E7%94%9F%E6%B4%BB%E9%9A%8F%E7%AC%94/" >生活随笔</a>
+      <a href="/categories/%E7%94%9F%E6%B4%BB%E9%9A%8F%E7%AC%94/">生活随笔</a>
     
-      <a href="/categories/%E5%BD%B1%E9%9F%B3%E6%89%8B%E8%AE%B0/" >影音手记</a>
+      <a href="/categories/%E5%BD%B1%E9%9F%B3%E6%89%8B%E8%AE%B0/">影音手记</a>
     
-      <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/" >技术笔记</a>
+      <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a>
     
   </nav>
-
-<ul class="posts">
-  
-    
-    <li><a href="/2023/06/06/bgm%E8%AF%84%E9%89%B4/">bgm评鉴</a><time datetime="2023-06-06T08:27:31.000Z">2023.06.06</time></li>
-    
-  
-    
-    <li><a href="/2023/05/02/%E8%AE%B0%E5%BD%95vue%E7%9A%84%E4%B8%80%E4%BA%9B%E9%97%AE%E9%A2%98/">记录Vue的一些问题</a><time datetime="2023-05-02T09:14:02.000Z">2023.05.02</time></li>
-    
-  
-    
-    <li><a href="/2023/04/15/%E5%AF%86%E7%A0%81%E5%AD%A6%E5%AD%A6%E4%B9%A0/">密码学学习</a><time datetime="2023-04-14T17:36:33.000Z">2023.04.15</time></li>
-    
-  
-</ul>
+  <nav class="social" aria-label="社交主页">
+    <a target="_blank" href="https://x.com/WJM__super" rel="me noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.3l8-9.2L.7 2h7.2l5 6.6L18.9 2Zm-1.1 18h1.8L7 3.9H5.1L17.8 20Z"/></svg>X
+    </a>
+    <a target="_blank" href="https://space.bilibili.com/166684050" rel="me noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="2" y="6.5" width="20" height="14" rx="4"/><path d="m7 2.5 3.5 4m6.5-4-3.5 4M7 12.5l2-.8m6 0 2 .8m-7 3.2q2 2 4 0"/></svg>哔哩哔哩
+    </a>
+    <a target="_blank" href="https://github.com/Youzi-nya" rel="me noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.96 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.08-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub
+    </a>
+  </nav>
+</section>
 
 
 </main>
-  <footer>© 2023-2026 Youzi</footer>
+  <footer>
+    <span>© 2023-2026 Youzi</span>
+  </footer>
 </body>
 </html>
