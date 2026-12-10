@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /shelf
+
+# private drafts, please do not index

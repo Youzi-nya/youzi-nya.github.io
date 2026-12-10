@@ -3,7 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  
   <title>密码学学习 · 柚子</title>
+  
+  <meta name="description" content="从凯撒密码的字母移位，到 RC4 和 DES，记录三种算法的加密过程。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 16q-2-6 1-11' fill='none' stroke='%2376623d' stroke-width='3.5' stroke-linecap='round'/%3E%3Cpath d='M33 11q7-12 20-8-4 12-20 8Z' fill='%2389b26d'/%3E%3Ccircle cx='32' cy='38' r='20' fill='%23f2bd4e' stroke='%239f6e27' stroke-width='2.5'/%3E%3Ccircle cx='25' cy='36' r='2.3' fill='%23563a24'/%3E%3Ccircle cx='39' cy='36' r='2.3' fill='%23563a24'/%3E%3Cpath d='M28 42q4 4 8 0' fill='none' stroke='%236d472c' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function() {
+      var stored = null;
+      try { stored = localStorage.getItem('yuzu-theme'); } catch (e) {}
+      var dark = stored === 'dark' || (stored !== 'light' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    })();
+  </script>
   
 <link rel="stylesheet" href="/css/plain.css">
 
@@ -120,21 +132,61 @@ mjx-container[display="true"] + br {
   display: none;
 }
 </style></head>
-<body class="">
-  <header><a class="brand" href="/"><img src="/images/mio.jpg" width="40" height="40" alt=""><span>柚子</span></a>
-    <nav aria-label="主导航"><a href="/">首页</a><a href="/archives/">归档</a></nav>
+<body class="is-post">
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="site-shell">
+    <header class="site-header">
+      
+        <a class="brand" href="/">
+          <img src="/images/mio.jpg" width="32" height="32" alt="">
+          <span class="brand-name">柚子</span>
+        </a>
+      
+      <div class="header-right">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/" >首页</a>
+          <a href="/archives/" >归档</a>
+          <a href="/tags/" >标签</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="切换亮色或深色主题" title="切换主题">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="site-main"><article class="article">
+  
+  
+    <a class="breadcrumb" href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">← 技术笔记</a>
+  
+
+  <header class="article-head">
+    <h1>密码学学习</h1>
+    
+      <p class="article-lead">从凯撒密码的字母移位，到 RC4 和 DES，记录三种算法的加密过程。</p>
+    
+    <div class="article-meta">
+      <span>发布于 <time datetime="2023-04-14T17:36:33.000Z">2023.04.15</time></span>
+
+  <span class="meta-sep" aria-hidden="true">·</span>
+  <span>更新于 <time datetime="2026-12-10T16:26:14.875Z">2026.12.11</time></span>
+
+
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>约 18 分钟</span>
+      
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a>
+      
+    </div>
   </header>
-  <main><article>
-  <h1>密码学学习</h1>
-  <p>从凯撒密码的字母移位，到 RC4 和 DES，记录三种算法的加密过程。</p>
-  <div class="meta">
-  <span>首次发布 <time datetime="2023-04-14T17:36:33.000Z">2023.04.15 01:36</time></span>
 
-  <span>最近更新 <time datetime="2026-11-30T14:02:16.330Z">2026.11.30 22:02</time></span>
-
-
-     · <a href="/categories/%E6%8A%80%E6%9C%AF%E7%AC%94%E8%AE%B0/">技术笔记</a>
-  </div>
   <div class="prose"><h2 id="凯撒密码（Caesar）"><a href="#凯撒密码（Caesar）" class="headerlink" title="凯撒密码（Caesar）"></a>凯撒密码（Caesar）</h2><h3 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h3><blockquote>
 <p>在古罗马时期，执政官凯撒(Caesar)在军事作战中使用了一种密码用于与其将军们通信，后人称其为“Caesar密码”。</p>
 </blockquote>
@@ -166,7 +218,7 @@ mjx-container[display="true"] + br {
 <p>​                                  <code>message[i] = 'a' + (message[i] - 'a' - key + 26) % 26;</code></p>
 <p>为的是防止其变为负数导致输出乱码</p>
 <h2 id="RC4加密"><a href="#RC4加密" class="headerlink" title="RC4加密"></a>RC4加密</h2><h3 id="概述-1"><a href="#概述-1" class="headerlink" title="概述"></a>概述</h3><blockquote>
-<p>RC4是密码学家Ronald Rivest在1987设计的一种流密码，现在在网络通信中的应用十分广泛。RC4（来自Rivest Cipher 4的缩写）是一种<strong>流加密算法</strong>，密钥长度可变。它加解密使用相同的密钥，因此也属于<strong>对称加密</strong>算法。RC4是有线等效加密（WEP）中采用的加密算法，也曾经是TLS可采用的算法之一。</p>
+<p><mark class="yuzu-mark">RC4</mark>是密码学家Ronald Rivest在1987设计的一种流密码，现在在网络通信中的应用十分广泛。RC4（来自Rivest Cipher 4的缩写）是一种<strong>流加密算法</strong>，密钥长度可变。它加解密使用相同的密钥，因此也属于<strong>对称加密</strong>算法。RC4是有线等效加密（WEP）中采用的加密算法，也曾经是TLS可采用的算法之一。</p>
 </blockquote>
 <p>它的描述如下：</p>
 <ul>
@@ -252,10 +304,112 @@ mjx-container[display="true"] + br {
 <h3 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h3><p>这次的加密算法算是比较难写的一个加密了（对于我来说），理解他是怎么加密的就让我研究了好一阵子。总的来看也算是学到不少东西，最后老师在验收的时候问了我一个比较有意思的问题，这边展开说说。</p>
 <p>就是尾部的ip逆置换如果去掉的话会有什么样的结果，这对加解密的结果是会有影响的，因为最后的IP逆置换可以说是对一开始的IP置换的一个抵消，将其可以解密，也使得想要破解这个密文的人需要花费更多时间。我后面试了下把首尾的IP置换全部去掉，发现解密加密依然可以成功，只能说密码学还是太神奇了。</p>
 </div>
+
+  <footer class="article-foot">
+    
+      <div class="article-tags" aria-label="文章标签">
+        
+          <a href="/tags/%E5%AF%86%E7%A0%81%E5%AD%A6/">#密码学</a>
+        
+      </div>
+    
+
+    
+      <nav class="post-pager" aria-label="上下篇导航">
+        
+          <a class="pager-link prev" href="/2026/11/30/%E4%B8%89%E5%B9%B4%E5%90%8E%EF%BC%8C%E9%87%8D%E6%96%B0%E6%89%93%E5%BC%80%E6%88%91%E7%9A%84%E5%8D%9A%E5%AE%A2/">
+            <span class="pager-label">← 较新一篇</span>
+            <span class="pager-title">三年后，重新打开我的博客</span>
+          </a>
+        
+        
+      </nav>
+    
+  </footer>
 </article>
 </main>
-  <footer>
-    <span>© 2023-2026 Youzi</span>
-  </footer>
+
+    <footer class="site-footer">
+      <span>© 2023–2026 Youzi</span>
+      <a class="back-top" href="#top" aria-label="回到顶部">↑ 顶部</a>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      var root = document.documentElement;
+      var btn = document.querySelector('.theme-toggle');
+      var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+      function updateLabel() {
+        if (!btn) return;
+        var isDark = root.dataset.theme === 'dark';
+        btn.setAttribute('aria-label', isDark ? '切换到亮色纸感模式' : '切换到深色护眼模式');
+        btn.setAttribute('title', isDark ? '切换到亮色模式' : '切换到深色模式');
+      }
+
+      updateLabel();
+
+      if (btn) {
+        btn.addEventListener('click', function() {
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try { localStorage.setItem('yuzu-theme', next); } catch (e) {}
+          updateLabel();
+        });
+      }
+
+      if (mq && mq.addEventListener) {
+        mq.addEventListener('change', function(e) {
+          var stored = null;
+          try { stored = localStorage.getItem('yuzu-theme'); } catch (err) {}
+          if (!stored) {
+            root.dataset.theme = e.matches ? 'dark' : 'light';
+            updateLabel();
+          }
+        });
+      }
+
+      var yuzu = document.querySelector('.yuzu');
+      var note = document.querySelector('.yuzu-note');
+      if (yuzu) {
+        var unlocked = false;
+        var lines = ['柚～', '今天也记一点吧', '慢慢来也没关系', '♪'];
+        try {
+          if (localStorage.getItem('yuzu-sunny-v1') === '1') {
+            unlocked = true;
+            lines.push('好天气 ♪', '晴天见');
+          }
+        } catch (e) {}
+        var idx = 0;
+        var clicks = 0;
+        var timer = null;
+        yuzu.addEventListener('click', function() {
+          clicks += 1;
+          yuzu.classList.remove('playing');
+          void yuzu.offsetWidth;
+          yuzu.classList.add('playing');
+          if (note) {
+            var text = lines[idx++ % lines.length];
+            var duration = 1500;
+            if (!unlocked && clicks === 5) {
+              text = '……别戳啦，告诉你个秘密';
+              duration = 2400;
+            } else if (!unlocked && clicks === 6) {
+              text = '博客里藏了个小解谜，去翻翻日本旧照吧';
+              duration = 3800;
+            } else if (unlocked && clicks === 5) {
+              text = '你已经把秘密都找出来啦 ♪';
+              duration = 2400;
+            }
+            note.textContent = text;
+            note.classList.add('visible');
+            clearTimeout(timer);
+            timer = setTimeout(function() { note.classList.remove('visible'); }, duration);
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
