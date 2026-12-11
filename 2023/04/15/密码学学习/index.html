@@ -409,6 +409,141 @@ mjx-container[display="true"] + br {
           }
         });
       }
+
+      var anchor = document.querySelector('.private-anchor[data-anchor]');
+      if (anchor && window.crypto && window.crypto.subtle) {
+        var savedKey = '';
+        try { savedKey = (localStorage.getItem('yuzu-draft-k') || '').trim().toLowerCase(); } catch (e) {}
+        if (savedKey) {
+          var anchorKey = anchor.getAttribute('data-anchor') + ':' + savedKey;
+          var b64 = function(s) {
+            var bin = atob(s);
+            var out = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+          };
+          fetch('/data/ghost.json', { cache: 'no-cache' })
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(async function(bundle) {
+              if (!bundle || !Array.isArray(bundle.w) || !Array.isArray(bundle.p)) return null;
+              var baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(anchorKey), 'PBKDF2', false, ['deriveKey']);
+              var iter = Number(bundle.iter) || 60000;
+              var found = null;
+              var tries = bundle.w.map(async function(w) {
+                try {
+                  var kek = await crypto.subtle.deriveKey(
+                    { name: 'PBKDF2', salt: b64(w.s), iterations: iter, hash: 'SHA-256' },
+                    baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+                  );
+                  var dek = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(w.i) }, kek, b64(w.w));
+                  return { p: w.p, dek: dek };
+                } catch (e) { return null; }
+              });
+              var res = await Promise.all(tries);
+              for (var i = 0; i < res.length; i++) { if (res[i]) { found = res[i]; break; } }
+              if (!found || !bundle.p[found.p]) return null;
+              var p = bundle.p[found.p];
+              var dk = await crypto.subtle.importKey('raw', found.dek, { name: 'AES-GCM' }, false, ['decrypt']);
+              var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.i) }, dk, b64(p.c));
+              var len = new DataView(plain).getUint32(0, false);
+              return JSON.parse(new TextDecoder().decode(new Uint8Array(plain, 4, len)));
+            })
+            .then(function(meta) {
+              if (!meta || meta.kind !== 'drawer') return;
+              anchor.classList.add('is-active');
+              anchor.setAttribute('tabindex', '0');
+              anchor.setAttribute('role', 'button');
+              anchor.setAttribute('aria-expanded', 'false');
+
+              var drawer = null;
+              function toggleDrawer() {
+                if (!drawer) {
+                  drawer = document.createElement('section');
+                  drawer.className = 'private-drawer';
+                  if (meta.title) {
+                    var h = document.createElement('p');
+                    h.className = 'private-drawer-head';
+                    h.textContent = meta.title + (meta.meta ? (' · ' + meta.meta) : '');
+                    drawer.appendChild(h);
+                  }
+                  (meta.paragraphs || []).forEach(function(txt) {
+                    var pEl = document.createElement('p');
+                    pEl.textContent = txt;
+                    drawer.appendChild(pEl);
+                  });
+                  if (Array.isArray(meta.links) && meta.links.length) {
+                    var ol = document.createElement('ol');
+                    ol.className = 'ghost-links';
+                    meta.links.forEach(function(item) {
+                      var li = document.createElement('li');
+                      li.className = 'ghost-link-item';
+                      var a = document.createElement('a');
+                      a.className = 'ghost-link-card';
+                      a.href = encodeURI(item.url || '/');
+                      a.target = '_blank';
+                      a.rel = 'noopener';
+                      if (item.date) {
+                        var ds = document.createElement('span');
+                        ds.className = 'ghost-link-date';
+                        ds.textContent = item.date;
+                        a.appendChild(ds);
+                      }
+                      var ts = document.createElement('span');
+                      ts.className = 'ghost-link-title';
+                      ts.textContent = item.title || '';
+                      a.appendChild(ts);
+                      var ar = document.createElement('span');
+                      ar.className = 'ghost-link-arrow';
+                      ar.textContent = '→';
+                      a.appendChild(ar);
+                      li.appendChild(a);
+                      ol.appendChild(li);
+                    });
+                    drawer.appendChild(ol);
+                  }
+                  if (meta.download && meta.download.url) {
+                    var dl = document.createElement('a');
+                    dl.className = 'ghost-download-card';
+                    dl.href = meta.download.url;
+                    dl.setAttribute('download', meta.download.name || 'archive.zip');
+                    var dlLeft = document.createElement('span');
+                    dlLeft.className = 'ghost-download-name';
+                    dlLeft.textContent = meta.download.name || 'archive.zip';
+                    dl.appendChild(dlLeft);
+                    if (meta.download.meta) {
+                      var dlMeta = document.createElement('span');
+                      dlMeta.className = 'ghost-download-meta';
+                      dlMeta.textContent = meta.download.meta;
+                      dl.appendChild(dlMeta);
+                    }
+                    var dlAct = document.createElement('span');
+                    dlAct.className = 'ghost-download-act';
+                    dlAct.textContent = '下载 ↓';
+                    dl.appendChild(dlAct);
+                    drawer.appendChild(dl);
+                  }
+                  var hostP = anchor.closest('p');
+                  if (hostP && hostP.parentNode) {
+                    hostP.parentNode.insertBefore(drawer, hostP.nextSibling);
+                  }
+                  anchor.setAttribute('aria-expanded', 'true');
+                } else {
+                  drawer.hidden = !drawer.hidden;
+                  anchor.setAttribute('aria-expanded', drawer.hidden ? 'false' : 'true');
+                }
+              }
+
+              anchor.addEventListener('click', toggleDrawer);
+              anchor.addEventListener('keydown', function(ev) {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                  ev.preventDefault();
+                  toggleDrawer();
+                }
+              });
+            })
+            .catch(function() {});
+        }
+      }
     })();
   </script>
 </body>

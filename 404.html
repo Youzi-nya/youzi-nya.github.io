@@ -74,6 +74,7 @@
 
   var siteTitle = stage.getAttribute('data-site-title') || '';
   var dataUrl = stage.getAttribute('data-data-url') || '/data/ghost.json';
+  var cachedBundle = null;
 
   if (window.console && console.log) {
     console.log(
@@ -181,7 +182,6 @@
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // Warm washi paper base
     var grad = ctx.createLinearGradient(0, 0, W, H);
     grad.addColorStop(0, '#fcf8f0');
     grad.addColorStop(0.6, '#f8f2e6');
@@ -189,14 +189,12 @@
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle warm sunlit corner glow
     var glow = ctx.createRadialGradient(W * 0.85, H * 0.16, 20, W * 0.85, H * 0.16, 480);
     glow.addColorStop(0, 'rgba(232, 184, 83, 0.22)');
     glow.addColorStop(1, 'rgba(232, 184, 83, 0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle tactile paper fiber dots
     var seed = 13579246;
     function rand() {
       seed = (seed * 1664525 + 1013904223) >>> 0;
@@ -210,7 +208,6 @@
       ctx.fillRect(x, y, 1.5, 1.5);
     }
 
-    // Outer double hairline border
     ctx.strokeStyle = '#d8cebe';
     ctx.lineWidth = 2;
     ctx.strokeRect(28, 28, W - 56, H - 56);
@@ -218,7 +215,6 @@
     ctx.lineWidth = 1;
     ctx.strokeRect(38, 38, W - 76, H - 76);
 
-    // Perforated vertical divider + ticket notches
     var splitX = 876;
     ctx.save();
     ctx.setLineDash([7, 8]);
@@ -242,16 +238,13 @@
     var sansFont = '"PingFang SC", "Microsoft YaHei UI", -apple-system, sans-serif';
     var monoFont = '"JetBrains Mono", Consolas, monospace';
 
-    // Left main section
     ctx.fillStyle = '#8b847b';
     ctx.font = '500 18px ' + monoFont;
     ctx.fillText(ticket.eyebrow || '', 84, 114);
 
-    // Small yuzu gold bar
     ctx.fillStyle = '#d4962a';
     ctx.fillRect(84, 140, 44, 3);
 
-    // Main title
     ctx.fillStyle = '#272522';
     ctx.font = '600 66px ' + serifFont;
     ctx.fillText(ticket.title || '', 82, 238);
@@ -262,14 +255,12 @@
       ctx.fillText(ticket.subtitle, 86, 280);
     }
 
-    // Quote
     if (ticket.quote) {
       ctx.fillStyle = '#9c4c47';
       ctx.font = '400 26px ' + serifFont;
       ctx.fillText(ticket.quote, 80, 384);
     }
 
-    // Hairline before footer meta
     ctx.strokeStyle = '#e4dcd0';
     ctx.lineWidth = 1.5;
     ctx.beginPath();
@@ -277,7 +268,6 @@
     ctx.lineTo(816, 456);
     ctx.stroke();
 
-    // Footer meta
     ctx.fillStyle = '#756e65';
     ctx.font = '400 18px ' + monoFont;
     ctx.fillText('DATE  ' + todayStr, 84, 502);
@@ -285,10 +275,9 @@
     if (ticket.route) {
       ctx.fillStyle = '#8b847b';
       ctx.font = '400 17px ' + monoFont;
-      ctx.fillText(ticket.route, 320, 502);
+      ctx.fillText(ticket.route, 310, 502);
     }
 
-    // Right stub: vermilion hanko seal
     var cx = 1024;
     var cy = 246;
     ctx.save();
@@ -311,7 +300,6 @@
     ctx.fillText(ticket.stamp || '', 0, 3);
     ctx.restore();
 
-    // Right stub bottom caption
     ctx.fillStyle = '#8b847b';
     ctx.font = '400 17px ' + sansFont;
     ctx.textAlign = 'center';
@@ -377,7 +365,195 @@
     return wrap;
   }
 
-  function renderPayload(meta, imageUrl) {
+  async function loadBundle() {
+    if (cachedBundle) return cachedBundle;
+    var res = await fetch(dataUrl, { cache: 'no-cache' });
+    if (!res.ok) return null;
+    var bundle = await res.json();
+    if (!bundle || !Array.isArray(bundle.w) || !Array.isArray(bundle.p)) return null;
+    cachedBundle = bundle;
+    return bundle;
+  }
+
+  async function decryptByKey(key) {
+    if (!window.crypto || !window.crypto.subtle || !key) return null;
+    var bundle = await loadBundle();
+    if (!bundle) return null;
+
+    var enc = new TextEncoder();
+    var baseKey = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(key),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+
+    var iter = Number(bundle.iter) || 60000;
+    var attempts = bundle.w.map(async function(wrap) {
+      try {
+        var kek = await crypto.subtle.deriveKey(
+          {
+            name: 'PBKDF2',
+            salt: b64ToBytes(wrap.s),
+            iterations: iter,
+            hash: 'SHA-256'
+          },
+          baseKey,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['decrypt']
+        );
+        var dekBuf = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: b64ToBytes(wrap.i) },
+          kek,
+          b64ToBytes(wrap.w)
+        );
+        return { p: wrap.p, dekBuf: dekBuf };
+      } catch (e) {
+        return null;
+      }
+    });
+
+    var results = await Promise.all(attempts);
+    var match = null;
+    for (var idx = 0; idx < results.length; idx++) {
+      if (results[idx]) {
+        match = results[idx];
+        break;
+      }
+    }
+
+    if (!match || !bundle.p[match.p]) return null;
+
+    var payload = bundle.p[match.p];
+    var dekKey = await crypto.subtle.importKey(
+      'raw',
+      match.dekBuf,
+      { name: 'AES-GCM' },
+      false,
+      ['decrypt']
+    );
+    var plainBuf = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(payload.i) },
+      dekKey,
+      b64ToBytes(payload.c)
+    );
+
+    var dv = new DataView(plainBuf);
+    var metaLen = dv.getUint32(0, false);
+    var dec = new TextDecoder();
+    var metaJson = dec.decode(new Uint8Array(plainBuf, 4, metaLen));
+    var meta = JSON.parse(metaJson);
+
+    var imageUrl = null;
+    if (meta.imageMime && plainBuf.byteLength > 4 + metaLen) {
+      var imgBytes = new Uint8Array(plainBuf, 4 + metaLen);
+      imageUrl = URL.createObjectURL(new Blob([imgBytes], { type: meta.imageMime }));
+    }
+
+    return { meta: meta, imageUrl: imageUrl };
+  }
+
+  function renderInlineSection(lockCfg, currentKey) {
+    var box = el('section', 'ghost-inline-lock');
+    var formWrap = el('div', 'ghost-inline-form-wrap');
+    if (lockCfg.label) {
+      formWrap.appendChild(el('p', 'ghost-inline-label', lockCfg.label));
+    }
+
+    var form = document.createElement('form');
+    form.className = 'ghost-inline-form';
+    form.setAttribute('autocomplete', 'off');
+
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'ghost-inline-input';
+    input.placeholder = lockCfg.placeholder || '输入口令';
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('aria-label', lockCfg.placeholder || '输入口令');
+
+    var submitBtn = el('button', 'ghost-inline-btn', '→');
+    submitBtn.type = 'submit';
+    submitBtn.setAttribute('aria-label', '展开');
+
+    form.appendChild(input);
+    form.appendChild(submitBtn);
+    formWrap.appendChild(form);
+
+    var msg = el('p', 'ghost-inline-msg', '');
+    msg.hidden = true;
+    formWrap.appendChild(msg);
+
+    var revealed = el('div', 'ghost-inline-revealed');
+    revealed.hidden = true;
+
+    box.appendChild(formWrap);
+    box.appendChild(revealed);
+
+    function showContinuation(subMeta, subKey) {
+      revealed.textContent = '';
+      if (subMeta.saveDraftKey) {
+        try { localStorage.setItem('yuzu-draft-k', subKey); } catch (e) {}
+      }
+      var head = el('div', 'ghost-inline-head');
+      if (subMeta.title) head.appendChild(el('h2', 'ghost-inline-title', subMeta.title));
+      if (subMeta.date || subMeta.meta) {
+        var metaText = [subMeta.meta, subMeta.date].filter(Boolean).join(' · ');
+        head.appendChild(el('span', 'ghost-inline-meta', metaText));
+      }
+      revealed.appendChild(head);
+      (subMeta.paragraphs || []).forEach(function(p) {
+        revealed.appendChild(el('p', '', p));
+      });
+      revealed.hidden = false;
+      if (subMeta.saveDraftKey) {
+        formWrap.hidden = true;
+      }
+    }
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var candidate = normalizePath(input.value);
+      if (!candidate || candidate === currentKey) {
+        msg.textContent = '口令似乎不太对。';
+        msg.hidden = false;
+        return;
+      }
+      submitBtn.disabled = true;
+      msg.hidden = true;
+      try {
+        var unlocked = await decryptByKey(candidate);
+        if (!unlocked || unlocked.meta.kind === 'drawer') {
+          msg.textContent = '口令似乎不太对。';
+          msg.hidden = false;
+        } else {
+          showContinuation(unlocked.meta, candidate);
+        }
+      } catch (err) {
+        msg.textContent = '口令似乎不太对。';
+        msg.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Silently auto-unfold if already unlocked previously
+    try {
+      var saved = normalizePath(localStorage.getItem('yuzu-draft-k'));
+      if (saved && saved !== currentKey) {
+        decryptByKey(saved).then(function(res) {
+          if (res && res.meta && res.meta.saveDraftKey) {
+            showContinuation(res.meta, saved);
+          }
+        }).catch(function() {});
+      }
+    } catch (e) {}
+
+    return box;
+  }
+
+  function renderPayload(meta, imageUrl, currentKey) {
     view.textContent = '';
     if (meta.title) {
       document.title = siteTitle ? (meta.title + ' · ' + siteTitle) : meta.title;
@@ -385,6 +561,9 @@
 
     if (meta.unlockFlag) {
       try { localStorage.setItem(meta.unlockFlag, '1'); } catch (e) {}
+    }
+    if (meta.saveDraftKey && currentKey) {
+      try { localStorage.setItem('yuzu-draft-k', currentKey); } catch (e) {}
     }
 
     var isLetter = meta.kind === 'letter';
@@ -425,9 +604,7 @@
         a.href = encodeURI(item.url || '/');
         a.target = '_blank';
         a.rel = 'noopener';
-        if (item.date) {
-          a.appendChild(el('span', 'ghost-link-date', item.date));
-        }
+        if (item.date) a.appendChild(el('span', 'ghost-link-date', item.date));
         a.appendChild(el('span', 'ghost-link-title', item.title || ''));
         a.appendChild(el('span', 'ghost-link-arrow', '→'));
         li.appendChild(a);
@@ -513,9 +690,7 @@
       var ul = el('ul', 'ghost-picks-list');
       meta.picks.forEach(function(item) {
         var li = el('li', '');
-        if (item.label) {
-          li.appendChild(el('strong', '', item.label + '：'));
-        }
+        if (item.label) li.appendChild(el('strong', '', item.label + '：'));
         li.appendChild(document.createTextNode(item.text || ''));
         ul.appendChild(li);
       });
@@ -527,6 +702,10 @@
       bodyWrap.appendChild(el('p', '', p));
     });
 
+    if (meta.inlineLock) {
+      bodyWrap.appendChild(renderInlineSection(meta.inlineLock, currentKey));
+    }
+
     if (meta.signature) {
       bodyWrap.appendChild(el('p', 'ghost-signature', meta.signature));
     }
@@ -537,103 +716,6 @@
     revealStage();
   }
 
-  async function tryUnlock(key) {
-    if (!window.crypto || !window.crypto.subtle) {
-      show404();
-      return;
-    }
-
-    var res = await fetch(dataUrl, { cache: 'no-cache' });
-    if (!res.ok) {
-      show404();
-      return;
-    }
-
-    var bundle = await res.json();
-    if (!bundle || !Array.isArray(bundle.w) || !Array.isArray(bundle.p)) {
-      show404();
-      return;
-    }
-
-    var enc = new TextEncoder();
-    var baseKey = await crypto.subtle.importKey(
-      'raw',
-      enc.encode(key),
-      'PBKDF2',
-      false,
-      ['deriveKey']
-    );
-
-    var iter = Number(bundle.iter) || 60000;
-    var match = null;
-
-    var attempts = bundle.w.map(async function(wrap) {
-      try {
-        var kek = await crypto.subtle.deriveKey(
-          {
-            name: 'PBKDF2',
-            salt: b64ToBytes(wrap.s),
-            iterations: iter,
-            hash: 'SHA-256'
-          },
-          baseKey,
-          { name: 'AES-GCM', length: 256 },
-          false,
-          ['decrypt']
-        );
-        var dekBuf = await crypto.subtle.decrypt(
-          { name: 'AES-GCM', iv: b64ToBytes(wrap.i) },
-          kek,
-          b64ToBytes(wrap.w)
-        );
-        return { p: wrap.p, dekBuf: dekBuf };
-      } catch (e) {
-        return null;
-      }
-    });
-
-    var results = await Promise.all(attempts);
-    for (var idx = 0; idx < results.length; idx++) {
-      if (results[idx]) {
-        match = results[idx];
-        break;
-      }
-    }
-
-    if (!match || !bundle.p[match.p]) {
-      show404();
-      return;
-    }
-
-    var payload = bundle.p[match.p];
-    var dekKey = await crypto.subtle.importKey(
-      'raw',
-      match.dekBuf,
-      { name: 'AES-GCM' },
-      false,
-      ['decrypt']
-    );
-    var plainBuf = await crypto.subtle.decrypt(
-      { name: 'AES-GCM', iv: b64ToBytes(payload.i) },
-      dekKey,
-      b64ToBytes(payload.c)
-    );
-
-    var dv = new DataView(plainBuf);
-    var metaLen = dv.getUint32(0, false);
-    var dec = new TextDecoder();
-    var metaJson = dec.decode(new Uint8Array(plainBuf, 4, metaLen));
-    var meta = JSON.parse(metaJson);
-
-    var imageUrl = null;
-    if (meta.imageMime && plainBuf.byteLength > 4 + metaLen) {
-      var imgBytes = new Uint8Array(plainBuf, 4 + metaLen);
-      imageUrl = URL.createObjectURL(new Blob([imgBytes], { type: meta.imageMime }));
-    }
-
-    renderPayload(meta, imageUrl);
-  }
-
   var key = normalizePath(window.location.pathname);
   if (
     !key ||
@@ -641,13 +723,19 @@
     key === '404.html' ||
     key.length > 64 ||
     key.indexOf('/') !== -1 ||
-    /\.(css|js|png|jpe?g|webp|gif|svg|ico|xml|txt|json|map)$/i.test(key)
+    /\.(css|js|png|jpe?g|webp|gif|svg|ico|xml|txt|json|map|zip)$/i.test(key)
   ) {
     show404();
     return;
   }
 
-  tryUnlock(key).catch(show404);
+  decryptByKey(key).then(function(res) {
+    if (!res || res.meta.kind === 'drawer') {
+      show404();
+      return;
+    }
+    renderPayload(res.meta, res.imageUrl, key);
+  }).catch(show404);
 })();
 </script>
 </main>
@@ -731,6 +819,141 @@
             timer = setTimeout(function() { note.classList.remove('visible'); }, duration);
           }
         });
+      }
+
+      var anchor = document.querySelector('.private-anchor[data-anchor]');
+      if (anchor && window.crypto && window.crypto.subtle) {
+        var savedKey = '';
+        try { savedKey = (localStorage.getItem('yuzu-draft-k') || '').trim().toLowerCase(); } catch (e) {}
+        if (savedKey) {
+          var anchorKey = anchor.getAttribute('data-anchor') + ':' + savedKey;
+          var b64 = function(s) {
+            var bin = atob(s);
+            var out = new Uint8Array(bin.length);
+            for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+            return out;
+          };
+          fetch('/data/ghost.json', { cache: 'no-cache' })
+            .then(function(r) { return r.ok ? r.json() : null; })
+            .then(async function(bundle) {
+              if (!bundle || !Array.isArray(bundle.w) || !Array.isArray(bundle.p)) return null;
+              var baseKey = await crypto.subtle.importKey('raw', new TextEncoder().encode(anchorKey), 'PBKDF2', false, ['deriveKey']);
+              var iter = Number(bundle.iter) || 60000;
+              var found = null;
+              var tries = bundle.w.map(async function(w) {
+                try {
+                  var kek = await crypto.subtle.deriveKey(
+                    { name: 'PBKDF2', salt: b64(w.s), iterations: iter, hash: 'SHA-256' },
+                    baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']
+                  );
+                  var dek = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(w.i) }, kek, b64(w.w));
+                  return { p: w.p, dek: dek };
+                } catch (e) { return null; }
+              });
+              var res = await Promise.all(tries);
+              for (var i = 0; i < res.length; i++) { if (res[i]) { found = res[i]; break; } }
+              if (!found || !bundle.p[found.p]) return null;
+              var p = bundle.p[found.p];
+              var dk = await crypto.subtle.importKey('raw', found.dek, { name: 'AES-GCM' }, false, ['decrypt']);
+              var plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.i) }, dk, b64(p.c));
+              var len = new DataView(plain).getUint32(0, false);
+              return JSON.parse(new TextDecoder().decode(new Uint8Array(plain, 4, len)));
+            })
+            .then(function(meta) {
+              if (!meta || meta.kind !== 'drawer') return;
+              anchor.classList.add('is-active');
+              anchor.setAttribute('tabindex', '0');
+              anchor.setAttribute('role', 'button');
+              anchor.setAttribute('aria-expanded', 'false');
+
+              var drawer = null;
+              function toggleDrawer() {
+                if (!drawer) {
+                  drawer = document.createElement('section');
+                  drawer.className = 'private-drawer';
+                  if (meta.title) {
+                    var h = document.createElement('p');
+                    h.className = 'private-drawer-head';
+                    h.textContent = meta.title + (meta.meta ? (' · ' + meta.meta) : '');
+                    drawer.appendChild(h);
+                  }
+                  (meta.paragraphs || []).forEach(function(txt) {
+                    var pEl = document.createElement('p');
+                    pEl.textContent = txt;
+                    drawer.appendChild(pEl);
+                  });
+                  if (Array.isArray(meta.links) && meta.links.length) {
+                    var ol = document.createElement('ol');
+                    ol.className = 'ghost-links';
+                    meta.links.forEach(function(item) {
+                      var li = document.createElement('li');
+                      li.className = 'ghost-link-item';
+                      var a = document.createElement('a');
+                      a.className = 'ghost-link-card';
+                      a.href = encodeURI(item.url || '/');
+                      a.target = '_blank';
+                      a.rel = 'noopener';
+                      if (item.date) {
+                        var ds = document.createElement('span');
+                        ds.className = 'ghost-link-date';
+                        ds.textContent = item.date;
+                        a.appendChild(ds);
+                      }
+                      var ts = document.createElement('span');
+                      ts.className = 'ghost-link-title';
+                      ts.textContent = item.title || '';
+                      a.appendChild(ts);
+                      var ar = document.createElement('span');
+                      ar.className = 'ghost-link-arrow';
+                      ar.textContent = '→';
+                      a.appendChild(ar);
+                      li.appendChild(a);
+                      ol.appendChild(li);
+                    });
+                    drawer.appendChild(ol);
+                  }
+                  if (meta.download && meta.download.url) {
+                    var dl = document.createElement('a');
+                    dl.className = 'ghost-download-card';
+                    dl.href = meta.download.url;
+                    dl.setAttribute('download', meta.download.name || 'archive.zip');
+                    var dlLeft = document.createElement('span');
+                    dlLeft.className = 'ghost-download-name';
+                    dlLeft.textContent = meta.download.name || 'archive.zip';
+                    dl.appendChild(dlLeft);
+                    if (meta.download.meta) {
+                      var dlMeta = document.createElement('span');
+                      dlMeta.className = 'ghost-download-meta';
+                      dlMeta.textContent = meta.download.meta;
+                      dl.appendChild(dlMeta);
+                    }
+                    var dlAct = document.createElement('span');
+                    dlAct.className = 'ghost-download-act';
+                    dlAct.textContent = '下载 ↓';
+                    dl.appendChild(dlAct);
+                    drawer.appendChild(dl);
+                  }
+                  var hostP = anchor.closest('p');
+                  if (hostP && hostP.parentNode) {
+                    hostP.parentNode.insertBefore(drawer, hostP.nextSibling);
+                  }
+                  anchor.setAttribute('aria-expanded', 'true');
+                } else {
+                  drawer.hidden = !drawer.hidden;
+                  anchor.setAttribute('aria-expanded', drawer.hidden ? 'false' : 'true');
+                }
+              }
+
+              anchor.addEventListener('click', toggleDrawer);
+              anchor.addEventListener('keydown', function(ev) {
+                if (ev.key === 'Enter' || ev.key === ' ') {
+                  ev.preventDefault();
+                  toggleDrawer();
+                }
+              });
+            })
+            .catch(function() {});
+        }
       }
     })();
   </script>

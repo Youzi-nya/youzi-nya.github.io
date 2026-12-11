@@ -1781,3 +1781,189 @@ button:focus-visible {
   border-radius: 8px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
 }
+
+/* Inline Continuation Unlock */
+.ghost-inline-lock {
+  margin-top: 2.2rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.ghost-inline-label {
+  margin: 0 0 0.7rem !important;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.03em;
+}
+
+.ghost-inline-form {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 22rem;
+}
+
+.ghost-inline-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.42rem 0.15rem;
+  border: 0;
+  border-bottom: 1.5px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ghost-inline-input::placeholder {
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.ghost-inline-input:focus {
+  border-bottom-color: var(--yuzu);
+}
+
+.ghost-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--ink-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.2s var(--ease-out);
+}
+
+.ghost-inline-btn:hover:not(:disabled) {
+  border-color: var(--yuzu);
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.ghost-inline-msg {
+  margin: 0.55rem 0 0 !important;
+  font-size: 0.82rem;
+  color: #b43c32;
+}
+
+:root[data-theme="dark"] .ghost-inline-msg {
+  color: #e68c83;
+}
+
+.ghost-inline-revealed {
+  margin-top: 0.4rem;
+  animation: ghost-reveal-fade 0.4s var(--ease-out);
+}
+
+.ghost-inline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.ghost-inline-title {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--font-serif);
+  font-size: 1.25rem !important;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ghost-inline-title::before {
+  display: none !important;
+}
+
+.ghost-inline-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+@keyframes ghost-reveal-fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Subtle Private Anchor & Drawer (only visible after unlocking continuation) */
+.private-anchor.is-active {
+  border-bottom: 1px dotted var(--ink-muted);
+  padding-bottom: 1px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.private-anchor.is-active:hover {
+  color: var(--yuzu);
+  border-bottom-color: var(--yuzu);
+}
+
+.private-drawer {
+  margin: 1.5rem 0 1.8rem;
+  padding: clamp(1.15rem, 3.2vw, 1.6rem);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--yuzu);
+  border-radius: 0 12px 12px 0;
+  background: var(--bg-subtle);
+  animation: ghost-reveal-fade 0.35s var(--ease-out);
+}
+
+.private-drawer[hidden] {
+  display: none;
+}
+
+.private-drawer-head {
+  margin: 0 0 0.8rem !important;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.ghost-download-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+  margin-top: 1rem;
+  padding: 0.82rem 1.05rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  color: var(--ink) !important;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, transform 0.2s var(--ease-out);
+}
+
+.ghost-download-card:hover {
+  border-color: var(--yuzu);
+  transform: translateY(-1px);
+}
+
+.ghost-download-name {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.ghost-download-meta {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.ghost-download-act {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--accent);
+}
