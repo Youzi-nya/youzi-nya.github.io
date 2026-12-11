@@ -145,6 +145,23 @@
     return node;
   }
 
+  function makeRichParagraph(text) {
+    var p = document.createElement('p');
+    var parts = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (!part) continue;
+      if (part.length > 4 && part.slice(0, 2) === '**' && part.slice(-2) === '**') {
+        var st = document.createElement('strong');
+        st.textContent = part.slice(2, -2);
+        p.appendChild(st);
+      } else {
+        p.appendChild(document.createTextNode(part));
+      }
+    }
+    return p;
+  }
+
   function copyText(text, btn) {
     function done() {
       var orig = btn.textContent;
@@ -504,7 +521,7 @@
       }
       revealed.appendChild(head);
       (subMeta.paragraphs || []).forEach(function(p) {
-        revealed.appendChild(el('p', '', p));
+        revealed.appendChild(makeRichParagraph(p));
       });
       revealed.hidden = false;
       if (subMeta.saveDraftKey) {
@@ -592,7 +609,7 @@
     var bodyWrap = el('div', isLetter ? 'prose ghost-letter-body' : 'prose');
 
     (meta.paragraphs || []).forEach(function(p) {
-      bodyWrap.appendChild(el('p', '', p));
+      bodyWrap.appendChild(makeRichParagraph(p));
     });
 
     if (Array.isArray(meta.links) && meta.links.length) {
@@ -699,7 +716,7 @@
     }
 
     (meta.afterParagraphs || []).forEach(function(p) {
-      bodyWrap.appendChild(el('p', '', p));
+      bodyWrap.appendChild(makeRichParagraph(p));
     });
 
     if (meta.inlineLock) {

@@ -1897,6 +1897,7 @@ button:focus-visible {
 
 /* Subtle Private Anchor & Drawer (only visible after unlocking continuation) */
 .private-anchor.is-active {
+  font-weight: 600;
   border-bottom: 1.5px dotted var(--ink-muted);
   padding-bottom: 1px;
   cursor: pointer;
